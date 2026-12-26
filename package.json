@@ -1,6 +1,8 @@
 {
   "name": "bartwal-sweet-shop",
+  "version": "1.0.0",
   "private": true,
+  "description": "Full-stack sweet shop e-commerce application with customer website, admin dashboard and REST API.",
   "workspaces": [
     "client",
     "admin",
@@ -9,7 +11,17 @@
   "scripts": {
     "dev:client": "npm run dev -w client",
     "dev:admin": "npm run dev -w admin",
-    "dev:server": "npm run dev -w server"
+    "dev:server": "npm run dev -w server",
+    "start": "npm run start -w server",
+    "build:client": "npm run build -w client",
+    "build:admin": "npm run build -w admin",
+    "build": "npm run build:client && npm run build:admin",
+    "preview:client": "npm run preview -w client",
+    "preview:admin": "npm run preview -w admin",
+    "test:server": "cd server && node --test tests/routes.test.js tests/routeUtils.test.js tests/imageLifecycle.test.js tests/payment.test.js tests/webhook.test.js tests/orderStatus.test.js tests/reconciliation.test.js",
+    "test:frontend": "npm --prefix frontend-tests test",
+    "test": "npm run test:server && npm run test:frontend",
+    "seed": "npm run seed -w server"
   },
   "dependencies": {
     "cloudinary": "^2.11.0",

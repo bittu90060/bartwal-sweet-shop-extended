@@ -1,36 +1,19 @@
-import React, { useEffect } from "react";
+import React, {
+  useEffect,
+  lazy,
+  Suspense,
+} from "react";
 
-import { Routes, Route } from "react-router-dom";
+import {
+  Routes,
+  Route,
+} from "react-router-dom";
 
 import { useSelector } from "react-redux";
 
 import { restore } from "./api";
 
-// ========================================
-// AUTHENTICATION
-// ========================================
-
-import Auth from "./Auth";
-
-// ========================================
-// CUSTOM HOOKS
-// ========================================
-
 import useCart from "./hooks/useCart";
-
-// ========================================
-// CUSTOMER PAGES
-// ========================================
-
-import Home from "./pages/Home";
-import Shop from "./pages/Shop";
-import Product from "./pages/Product";
-import Cart from "./pages/Cart";
-import Orders from "./pages/Orders";
-import OrderDetails from "./pages/OrderDetails";
-import Policy from "./pages/Policy";
-import NotFound from "./pages/NotFound";
-import Profile from "./pages/Profile";
 
 // ========================================
 // GLOBAL COMPONENTS
@@ -40,185 +23,195 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
 // ========================================
+// LAZY LOADED CUSTOMER PAGES
+// ========================================
+
+const Auth = lazy(() => import("./Auth"));
+
+const Home = lazy(() => import("./pages/Home"));
+
+const Shop = lazy(() => import("./pages/Shop"));
+
+const Product = lazy(() => import("./pages/Product"));
+
+const Cart = lazy(() => import("./pages/Cart"));
+
+const Orders = lazy(() => import("./pages/Orders"));
+
+const OrderDetails = lazy(
+  () => import("./pages/OrderDetails")
+);
+
+const Policy = lazy(() => import("./pages/Policy"));
+
+const NotFound = lazy(
+  () => import("./pages/NotFound")
+);
+
+const Profile = lazy(() => import("./pages/Profile"));
+
+// ========================================
 // GLOBAL CSS
 // ========================================
 
 import "./App.css";
-
-// ========================================
-// ORDER TRACKING CSS
-// ========================================
-
 import "./pages/OrderTracking.css";
+
+// ========================================
+// PAGE LOADING COMPONENT
+// ========================================
+
+function PageLoader() {
+  return (
+    <section
+      className="app-page-loader"
+      role="status"
+      aria-live="polite"
+    >
+      <div
+        className="app-loading-spinner"
+        aria-hidden="true"
+      />
+
+      <h2>Loading...</h2>
+
+      <p>Please wait a moment.</p>
+    </section>
+  );
+}
 
 // ========================================
 // MAIN APPLICATION
 // ========================================
 
 export default function App() {
-
-  // ======================================
-  // AUTHENTICATED CUSTOMER
-  // ======================================
-
   const user = useSelector(
     (s) => s.auth.user
   );
 
-  // ======================================
-  // SHOPPING CART
-  // ======================================
+  // ========================================
+  // CART MANAGEMENT
+  // ========================================
 
   const { cart, C, add } = useCart();
 
-  // ======================================
+  // ========================================
   // RESTORE AUTHENTICATION SESSION
-  // ======================================
+  // ========================================
 
   useEffect(() => {
-
     restore().catch(() => {});
-
   }, []);
 
-  // ======================================
+  // ========================================
   // APPLICATION UI
-  // ======================================
+  // ========================================
 
   return (
-
     <>
-
-      {/* ==================================
-          TASK 9.3 — PREMIUM NAVBAR
-      ================================== */}
+      {/* GLOBAL NAVBAR */}
 
       <Navbar
         user={user}
         cart={cart}
       />
 
-      {/* ==================================
-          MAIN PAGE CONTENT
-      ================================== */}
+      {/* MAIN PAGE CONTENT */}
 
       <main>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
 
-        <Routes>
+            {/* HOMEPAGE */}
 
-          {/* ==============================
-              TASK 9.1 — PREMIUM HOMEPAGE
-          ============================== */}
+            <Route
+              path="/"
+              element={<Home />}
+            />
 
-          <Route
-            path="/"
-            element={<Home />}
-          />
+            {/* SHOP */}
 
-          {/* ==============================
-              TASK 9.2 — ADVANCED SHOP
-          ============================== */}
+            <Route
+              path="/shop"
+              element={<Shop />}
+            />
 
-          <Route
-            path="/shop"
-            element={<Shop />}
-          />
+            {/* PRODUCT DETAILS */}
 
-          {/* PRODUCT DETAILS */}
+            <Route
+              path="/product/:slug"
+              element={<Product add={add} />}
+            />
 
-          <Route
-            path="/product/:slug"
-            element={
-              <Product add={add} />
-            }
-          />
+            {/* SHOPPING CART */}
 
-          {/* SHOPPING CART */}
+            <Route
+              path="/cart"
+              element={
+                <Cart
+                  cart={cart}
+                  C={C}
+                />
+              }
+            />
 
-          <Route
-            path="/cart"
-            element={
-              <Cart
-                cart={cart}
-                C={C}
-              />
-            }
-          />
+            {/* CUSTOMER PROFILE */}
 
-          {/* CUSTOMER PROFILE */}
+            <Route
+              path="/profile"
+              element={<Profile />}
+            />
 
-          <Route
-            path="/profile"
-            element={<Profile />}
-          />
+            {/* CUSTOMER ORDERS */}
 
-          {/* CUSTOMER ORDER HISTORY */}
+            <Route
+              path="/orders"
+              element={<Orders />}
+            />
 
-          <Route
-            path="/orders"
-            element={<Orders />}
-          />
+            {/* ADVANCED ORDER TRACKING */}
 
-          {/* ==============================
-              TASK 8 — ORDER TRACKING
-          ============================== */}
+            <Route
+              path="/orders/:id"
+              element={<OrderDetails />}
+            />
 
-          <Route
-            path="/orders/:id"
-            element={<OrderDetails />}
-          />
+            {/* AUTHENTICATION */}
 
-          {/* ==============================
-              LOGIN AND REGISTRATION
-          ============================== */}
+            <Route
+              path="/auth"
+              element={
+                user ? (
+                  <p>
+                    Signed in as {user.name}
+                  </p>
+                ) : (
+                  <Auth />
+                )
+              }
+            />
 
-          <Route
-            path="/auth"
-            element={
-              user ? (
+            {/* POLICY PAGES */}
 
-                <p>
-                  Signed in as {user.name}
-                </p>
+            <Route
+              path="/policy/:slug"
+              element={<Policy />}
+            />
 
-              ) : (
+            {/* PAGE NOT FOUND */}
 
-                <Auth />
+            <Route
+              path="*"
+              element={<NotFound />}
+            />
 
-              )
-            }
-          />
-
-          {/* ==============================
-              POLICY PAGES
-          ============================== */}
-
-          <Route
-            path="/policy/:slug"
-            element={<Policy />}
-          />
-
-          {/* ==============================
-              404 PAGE NOT FOUND
-          ============================== */}
-
-          <Route
-            path="*"
-            element={<NotFound />}
-          />
-
-        </Routes>
-
+          </Routes>
+        </Suspense>
       </main>
 
-      {/* ==================================
-          GLOBAL FOOTER
-      ================================== */}
+      {/* GLOBAL FOOTER */}
 
       <Footer />
-
     </>
-
   );
-
 }
