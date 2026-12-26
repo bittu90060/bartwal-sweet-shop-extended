@@ -1,0 +1,244 @@
+.users-management {
+  width: 100%;
+  min-width: 0;
+  margin-top: 24px;
+}
+
+.users-management h2 {
+  font-size: 24px;
+  color: #681e2b;
+  margin-bottom: 20px;
+}
+
+/* Statistics */
+
+.users-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.users-stats > div {
+  background: #fff;
+  border: 1px solid #e9dfd0;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.users-stats span {
+  display: block;
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 10px;
+}
+
+.users-stats strong {
+  font-size: 32px;
+  color: #681e2b;
+}
+
+/* Search and filters */
+
+.users-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.users-filters input,
+.users-filters select,
+.users-role-form select {
+  padding: 12px 14px;
+  border: 1px solid #ded5c9;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+  color: #30201d;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.users-filters input {
+  flex: 1;
+  min-width: 0;
+}
+
+.users-filters select {
+  width: 200px;
+}
+
+/* Role Form */
+
+.users-role-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 100%;
+  width: 100%;
+  padding: 24px;
+  margin: 0 0 24px;
+  box-sizing: border-box;
+  border: 1px solid #e8dfd5;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.users-role-form h3 {
+  color: #681e2b;
+  margin: 0;
+}
+
+.users-role-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.users-role-form select {
+  width: 100%;
+}
+
+.users-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Table */
+
+.users-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid #e8dfd5;
+  border-radius: 12px;
+}
+
+.users-table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.users-table th {
+  text-align: left;
+  background: #681e2b;
+  color: #ffffff;
+  padding: 15px;
+}
+
+.users-table td {
+  padding: 15px;
+  border-bottom: 1px solid #eee8e3;
+  vertical-align: middle;
+}
+
+.users-table tbody tr:hover {
+  background: #fffaf0;
+}
+
+/* Role Badges */
+
+.users-role {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.users-role.admin {
+  background: #f3dce6;
+  color: #681e2b;
+}
+
+.users-role.manager {
+  background: #fff0c7;
+  color: #8a5600;
+}
+
+.users-role.customer {
+  background: #e5f0fc;
+  color: #185ca5;
+}
+
+/* Verification */
+
+.verified-yes {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.verified-no {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+/* Buttons */
+
+.users-management button {
+  width: auto;
+  margin: 0;
+  padding: 9px 15px;
+  border: none;
+  border-radius: 7px;
+  background: #681e2b;
+  color: #fff;
+  cursor: pointer;
+}
+
+.users-management button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.users-management .users-cancel {
+  background: #eee3d7;
+  color: #681e2b;
+}
+
+/* Messages */
+
+.users-error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.users-success {
+  background: #dcfce7;
+  color: #166534;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.users-count {
+  margin-top: 15px;
+  color: #777;
+  font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .users-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .users-filters {
+    flex-direction: column;
+  }
+
+  .users-filters input,
+  .users-filters select {
+    width: 100%;
+  }
+
+  .users-role-form {
+    padding: 16px;
+  }
+}

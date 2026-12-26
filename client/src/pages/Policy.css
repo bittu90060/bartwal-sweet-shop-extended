@@ -1,0 +1,26 @@
+.policy-page {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #681e2b12;
+}
+
+.policy-page h1 {
+  color: var(--primary);
+  text-transform: capitalize;
+  margin-bottom: 25px;
+}
+
+.policy-page p {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .policy-page {
+    padding: 20px;
+  }
+}

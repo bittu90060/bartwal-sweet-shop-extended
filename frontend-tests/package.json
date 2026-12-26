@@ -1,0 +1,17 @@
+{
+  "name": "frontend-tests",
+  "version": "1.0.0",
+  "description": "Bartwal Sweet Shop frontend integration tests",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test client/home.test.mjs client/orderTracking.test.mjs client/customerUI.test.mjs admin/adminUI.test.mjs",
+    "test:home": "node --test client/home.test.mjs",
+    "test:tracking": "node --test client/orderTracking.test.mjs",
+    "test:customer": "node --test client/customerUI.test.mjs",
+    "test:admin": "node --test admin/adminUI.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

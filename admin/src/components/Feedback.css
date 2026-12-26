@@ -1,0 +1,647 @@
+/* ========================================
+   GLOBAL FEEDBACK THEME
+======================================== */
+
+.bws-toast-container,
+.bws-feedback-state,
+.bws-product-skeleton-grid,
+.bws-stats-skeleton-grid,
+.bws-table-skeleton {
+  --feedback-primary: #681e2b;
+  --feedback-dark: #46121c;
+  --feedback-gold: #d4af37;
+  --feedback-text: #351d20;
+  --feedback-muted: #796968;
+  --feedback-border: #eaddca;
+}
+
+/* ========================================
+   TOAST CONTAINER
+======================================== */
+
+.bws-toast-container {
+  position: fixed;
+
+  top: 20px;
+  right: 20px;
+
+  z-index: 9999;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  width: min(400px, calc(100% - 40px));
+
+  max-height: calc(100dvh - 40px);
+
+  overflow-y: auto;
+
+  pointer-events: none;
+}
+
+/* ========================================
+   TOAST NOTIFICATION
+======================================== */
+
+.bws-toast {
+  --toast-color: #1d4ed8;
+  --toast-background: #eff6ff;
+  --toast-border: #bfdbfe;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  width: 100%;
+
+  padding: 16px 13px;
+
+  box-sizing: border-box;
+
+  background: var(--toast-background);
+
+  border: 1px solid var(--toast-border);
+  border-left: 4px solid var(--toast-color);
+
+  border-radius: 12px;
+
+  box-shadow: 0 8px 30px #351d201a;
+
+  pointer-events: auto;
+
+  animation: bws-toast-enter 0.35s ease both;
+}
+
+/* ========================================
+   SUCCESS TOAST
+======================================== */
+
+.bws-toast-success {
+  --toast-color: #15803d;
+  --toast-background: #f0fdf4;
+  --toast-border: #bbf7d0;
+}
+
+/* ========================================
+   ERROR TOAST
+======================================== */
+
+.bws-toast-error {
+  --toast-color: #b91c1c;
+  --toast-background: #fef2f2;
+  --toast-border: #fecaca;
+}
+
+/* ========================================
+   WARNING TOAST
+======================================== */
+
+.bws-toast-warning {
+  --toast-color: #a16207;
+  --toast-background: #fffbeb;
+  --toast-border: #fde68a;
+}
+
+/* ========================================
+   INFORMATION TOAST
+======================================== */
+
+.bws-toast-info {
+  --toast-color: #1d4ed8;
+  --toast-background: #eff6ff;
+  --toast-border: #bfdbfe;
+}
+
+/* ========================================
+   NOTIFICATION ICON
+======================================== */
+
+.bws-toast-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+
+  color: var(--toast-color);
+}
+
+/* ========================================
+   NOTIFICATION CONTENT
+======================================== */
+
+.bws-toast-content {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.bws-toast-content strong {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: var(--toast-color);
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.bws-toast-content p {
+  margin: 0;
+
+  color: #351d20;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   DISMISS NOTIFICATION
+======================================== */
+
+.bws-toast .bws-toast-close {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 30px;
+  height: 30px;
+
+  padding: 0;
+
+  background: transparent;
+  color: #796968;
+
+  border: none;
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+.bws-toast .bws-toast-close:hover {
+  background: #351d2010;
+
+  color: #351d20;
+}
+
+/* ========================================
+   TOAST ANIMATION
+======================================== */
+
+@keyframes bws-toast-enter {
+  from {
+    opacity: 0;
+
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateX(0);
+  }
+}
+
+/* ========================================
+   BASIC SKELETON
+======================================== */
+
+.bws-skeleton {
+  display: block;
+
+  max-width: 100%;
+
+  border-radius: 7px;
+
+  background: linear-gradient(
+    90deg,
+    #ede5d9 25%,
+    #faf6ef 50%,
+    #ede5d9 75%
+  );
+
+  background-size: 200% 100%;
+
+  animation: bws-shimmer 1.5s infinite;
+}
+
+/* ========================================
+   SKELETON ANIMATION
+======================================== */
+
+@keyframes bws-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ========================================
+   ADMIN STATISTICS SKELETON
+======================================== */
+
+.bws-stats-skeleton-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.bws-stats-skeleton-card {
+  display: grid;
+
+  align-content: center;
+
+  min-width: 0;
+  min-height: 145px;
+
+  gap: 15px;
+
+  padding: 20px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #eaddca;
+  border-radius: 15px;
+}
+
+.bws-stats-skeleton-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 10px;
+}
+
+/* ========================================
+   ADMIN TABLE SKELETON
+======================================== */
+
+.bws-table-skeleton {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  background: #ffffff;
+
+  border: 1px solid #eaddca;
+  border-radius: 13px;
+
+  overflow-x: auto;
+}
+
+.bws-table-skeleton-inner {
+  min-width: 600px;
+}
+
+.bws-table-skeleton-header {
+  display: grid;
+
+  align-items: center;
+
+  gap: 20px;
+
+  min-height: 55px;
+
+  padding: 16px;
+
+  background: #f6ede3;
+
+  border-bottom: 1px solid #eaddca;
+}
+
+.bws-table-skeleton-row {
+  display: grid;
+
+  align-items: center;
+
+  gap: 20px;
+
+  min-height: 65px;
+
+  padding: 18px 16px;
+
+  border-bottom: 1px solid #eee5d8;
+}
+
+.bws-table-skeleton-row:nth-child(even) {
+  background: #fcfaf6;
+}
+
+.bws-table-skeleton-row:last-child {
+  border-bottom: none;
+}
+
+/* ========================================
+   PRODUCT SKELETON
+======================================== */
+
+.bws-product-skeleton-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 20px;
+
+  width: 100%;
+
+  margin: 20px 0;
+}
+
+.bws-product-skeleton-card {
+  display: grid;
+
+  min-width: 0;
+
+  gap: 15px;
+
+  padding: 15px;
+
+  background: #ffffff;
+
+  border: 1px solid #eaddca;
+  border-radius: 15px;
+}
+
+.bws-skeleton-image {
+  width: 100%;
+
+  aspect-ratio: 1 / 1;
+
+  border-radius: 12px;
+}
+
+/* ========================================
+   ERROR AND EMPTY STATES
+======================================== */
+
+.bws-feedback-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 260px;
+
+  padding: 40px 20px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #eaddca;
+  border-radius: 18px;
+
+  text-align: center;
+}
+
+/* ========================================
+   ERROR AND EMPTY STATE ICON
+======================================== */
+
+.bws-feedback-icon {
+  display: grid;
+  place-items: center;
+
+  width: 74px;
+  height: 74px;
+
+  margin-bottom: 20px;
+
+  background: #fff1d6;
+  color: #681e2b;
+
+  border-radius: 50%;
+}
+
+.bws-feedback-icon.bws-feedback-error {
+  background: #fce8e8;
+
+  color: #b91c1c;
+}
+
+/* ========================================
+   FEEDBACK TITLE
+======================================== */
+
+.bws-feedback-state h2 {
+  margin: 0 0 10px;
+
+  color: #681e2b;
+
+  font-family: Georgia, serif;
+
+  font-size: clamp(23px, 3vw, 29px);
+
+  font-weight: 700;
+}
+
+/* ========================================
+   FEEDBACK MESSAGE
+======================================== */
+
+.bws-feedback-state p {
+  max-width: 450px;
+
+  margin: 0;
+
+  color: #796968;
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   FEEDBACK ACTION BUTTON
+======================================== */
+
+.bws-feedback-state .bws-feedback-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 9px;
+
+  min-height: 44px;
+
+  margin-top: 24px;
+
+  padding: 12px 24px;
+
+  background: #681e2b;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 8px;
+
+  font-weight: 600;
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.bws-feedback-state .bws-feedback-button:hover {
+  background: #46121c;
+}
+
+/* ========================================
+   GLOBAL APPLICATION ERROR
+======================================== */
+
+.bws-global-error {
+  display: grid;
+  place-items: center;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: 20px;
+
+  background: #fff9e9;
+}
+
+.bws-global-error .bws-feedback-state {
+  max-width: 600px;
+
+  box-shadow: 0 8px 35px #681e2b10;
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1200px) {
+  .bws-stats-skeleton-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .bws-product-skeleton-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 700px) {
+  .bws-product-skeleton-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+  }
+
+  .bws-product-skeleton-card {
+    padding: 10px;
+
+    gap: 10px;
+  }
+
+  .bws-stats-skeleton-grid {
+    gap: 10px;
+  }
+
+  .bws-stats-skeleton-card {
+    min-height: 120px;
+
+    padding: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .bws-toast-container {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+
+    width: auto;
+
+    max-height: calc(100dvh - 24px);
+  }
+
+  .bws-toast {
+    padding: 13px 10px;
+
+    gap: 8px;
+  }
+
+  .bws-feedback-state {
+    padding: 30px 15px;
+  }
+
+  .bws-table-skeleton-row {
+    min-height: 55px;
+
+    padding: 14px 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .bws-stats-skeleton-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 340px) {
+  .bws-product-skeleton-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.bws-toast-close:focus-visible,
+.bws-feedback-button:focus-visible {
+  outline: 2px solid #b88a32;
+
+  outline-offset: 3px;
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .bws-skeleton,
+  .bws-toast,
+  .bws-feedback-button {
+    animation: none;
+
+    transition: none;
+  }
+}

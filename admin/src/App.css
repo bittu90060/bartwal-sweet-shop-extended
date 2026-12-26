@@ -1,0 +1,24 @@
+.admin-login {
+  width: min(100% - 32px, 500px);
+  margin: 64px auto;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 8px 30px #681e2b12;
+}
+.admin-login h1 {
+  font-size: clamp(26px, 5vw, 36px);
+  margin-bottom: 24px;
+}
+.admin-login form {
+  display: grid;
+  gap: 12px;
+}
+.admin-login h2 {
+  text-transform: capitalize;
+  font-size: 24px;
+}
+.admin-login form p {
+  overflow-wrap: anywhere;
+}

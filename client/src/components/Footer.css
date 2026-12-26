@@ -1,0 +1,24 @@
+footer {
+  padding: 30px 5%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer a {
+  color: white;
+}
+
+footer a:hover {
+  color: var(--gold);
+}
+
+@media (max-width: 600px) {
+  footer {
+    justify-content: center;
+    gap: 15px;
+    text-align: center;
+  }
+}

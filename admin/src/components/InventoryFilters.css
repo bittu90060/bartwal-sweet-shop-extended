@@ -1,0 +1,9 @@
+.inventory-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.inventory-filters select {
+  min-width: 160px;
+}

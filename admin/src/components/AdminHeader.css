@@ -1,0 +1,229 @@
+/* ========================================
+   PREMIUM ADMIN HEADER
+======================================== */
+
+.bws-admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 15px;
+
+  width: 100%;
+  min-height: 76px;
+
+  padding: 14px 28px;
+
+  background: #681e2b;
+  color: #ffffff;
+
+  border-bottom: 1px solid #ffffff15;
+
+  box-shadow: 0 4px 18px #46121c15;
+}
+
+/* ========================================
+   BRAND
+======================================== */
+
+.bws-admin-brand {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+  gap: 13px;
+}
+
+.bws-admin-brand-icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  background: #ffffff12;
+  color: #e9c66d;
+
+  border: 1px solid #e9c66d50;
+  border-radius: 12px;
+}
+
+.bws-admin-brand-text {
+  display: grid;
+  gap: 4px;
+}
+
+.bws-admin-brand-text strong {
+  color: #ffffff;
+
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.bws-admin-brand-text small {
+  color: #e9c66d;
+
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   ACCOUNT ACTIONS
+======================================== */
+
+.bws-admin-header-actions {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+  gap: 20px;
+}
+
+.bws-admin-profile {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+  min-width: 0;
+}
+
+.bws-admin-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  background: #e9c66d;
+  color: #46121c;
+
+  border-radius: 50%;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.bws-admin-profile-info {
+  min-width: 0;
+
+  display: grid;
+  gap: 4px;
+}
+
+.bws-admin-profile-info strong {
+  display: block;
+  max-width: 220px;
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bws-admin-profile-info small {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  color: #e9c66d;
+
+  font-size: 11px;
+}
+
+/* ========================================
+   LOGOUT BUTTON
+======================================== */
+
+.bws-admin-header .bws-admin-logout {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 8px;
+
+  min-height: 42px;
+
+  padding: 10px 15px;
+
+  background: #ffffff0d;
+  color: #ffffff;
+
+  border: 1px solid #ffffff50;
+  border-radius: 9px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.bws-admin-header .bws-admin-logout:hover {
+  background: #e9c66d;
+  color: #46121c;
+}
+
+.bws-admin-header .bws-admin-logout:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+  .bws-admin-header {
+    padding: 12px 15px;
+  }
+
+  .bws-admin-brand-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .bws-admin-brand-text strong {
+    font-size: 19px;
+  }
+
+  .bws-admin-brand-text small {
+    font-size: 10px;
+  }
+
+  .bws-admin-header-actions {
+    gap: 10px;
+  }
+
+  .bws-admin-avatar {
+    width: 35px;
+    height: 35px;
+
+    font-size: 13px;
+  }
+
+  .bws-admin-profile-info {
+    display: none;
+  }
+
+  .bws-admin-header .bws-admin-logout {
+    padding: 10px;
+  }
+
+  .bws-admin-logout span {
+    display: none;
+  }
+}

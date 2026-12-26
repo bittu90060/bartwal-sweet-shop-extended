@@ -1,0 +1,15 @@
+.admin-modal .branches-fields {
+  --edit-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.admin-modal .branches-fields .full-width {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .admin-modal .branches-fields {
+    --edit-columns: 1fr;
+  }
+}

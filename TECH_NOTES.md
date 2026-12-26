@@ -1,0 +1,2 @@
+# Technical notes
+React customer and admin apps use Redux for in-memory access tokens and Axios refresh queue. Express exposes /api/v1. Mongoose models store catalog, branch, stock, users, sessions and orders. Branch selection uses GeoJSON $geoNear and radius filtering. Quotes recompute prices on the server. Razorpay verification checks HMAC and captured payment; MongoDB transaction applies stock and order state. Branch manager order access is scoped by branch. See README for release blockers.

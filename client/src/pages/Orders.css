@@ -1,0 +1,26 @@
+.orders-page {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+}
+
+.orders-page .tile {
+  margin: 18px 0;
+  border-left: 4px solid var(--primary);
+}
+
+.orders-page .tile strong {
+  color: var(--primary);
+  font-size: 18px;
+  text-transform: capitalize;
+}
+
+.orders-page .tile p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .orders-page .tile {
+    padding: 15px;
+  }
+}

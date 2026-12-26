@@ -1,0 +1,13 @@
+.admin-modal .inventory-fields {
+  --edit-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-modal .form-note {
+  padding: 14px 16px;
+  background: #faf6eb;
+  border: 1px solid #eee3ce;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #78654c;
+  line-height: 1.6;
+}

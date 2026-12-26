@@ -1,0 +1,920 @@
+
+/* ========================================
+   PREMIUM NAVBAR
+   BARTWAL SWEET SHOP — TASK 9.3
+======================================== */
+
+.bws-navbar {
+  --nav-maroon: #681e2b;
+  --nav-dark: #46121c;
+  --nav-gold: #e9c66d;
+  --nav-cream: #fff9e9;
+
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  width: 100%;
+
+  padding: 0;
+
+  color: #ffffff;
+
+  background: var(--nav-maroon);
+
+  box-shadow:
+    0 4px 18px rgba(70, 18, 28, 0.14);
+}
+
+.bws-navbar *,
+.bws-nav-drawer *,
+.bws-mobile-bottom-nav * {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   LOCATION TOP BAR
+======================================== */
+
+.bws-navbar-topbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 6px;
+
+  min-height: 28px;
+
+  padding: 6px 12px;
+
+  background: #46121c;
+
+  color: #f0d48d;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+
+  text-align: center;
+}
+
+/* ========================================
+   MAIN NAVIGATION CONTAINER
+======================================== */
+
+.bws-navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  max-width: 1320px;
+  min-height: 78px;
+
+  margin: 0 auto;
+
+  padding: 14px 24px;
+}
+
+/* ========================================
+   BRAND LOGO
+======================================== */
+
+.bws-navbar-logo {
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 9px;
+
+  text-decoration: none;
+  color: #e9c66d;
+}
+
+.bws-logo-symbol {
+  font-size: 29px;
+  line-height: 1;
+  color: #e9c66d;
+}
+
+.bws-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.bws-logo-text strong {
+  font-family:
+    "Playfair Display",
+    Georgia,
+    serif;
+
+  font-size: 25px;
+  font-weight: 700;
+
+  line-height: 1.1;
+  letter-spacing: 2px;
+
+  color: #e9c66d;
+}
+
+.bws-logo-text small {
+  margin-top: 4px;
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 4px;
+
+  color: #fff9e9;
+}
+
+/* ========================================
+   DESKTOP NAVIGATION
+======================================== */
+
+.bws-desktop-nav {
+  display: flex;
+  align-items: center;
+
+  gap: 25px;
+}
+
+.bws-nav-link {
+  position: relative;
+
+  padding: 12px 0;
+
+  color: #fff9e9;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  text-decoration: none;
+
+  transition:
+    color 0.25s ease;
+}
+
+/* Active underline animation */
+
+.bws-nav-link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 3px;
+
+  height: 2px;
+
+  background: #e9c66d;
+
+  transform: scaleX(0);
+
+  transition:
+    transform 0.25s ease;
+}
+
+.bws-nav-link:hover,
+.bws-nav-active {
+  color: #e9c66d;
+}
+
+.bws-nav-link:hover::after,
+.bws-nav-active::after {
+  transform: scaleX(1);
+}
+
+/* ========================================
+   RIGHT SIDE ACTIONS
+======================================== */
+
+.bws-navbar-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+
+  flex-shrink: 0;
+}
+
+/* ========================================
+   SHOPPING CART
+======================================== */
+
+.bws-navbar-cart {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-height: 44px;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  transition:
+    color 0.25s ease;
+}
+
+.bws-navbar-cart:hover {
+  color: #e9c66d;
+}
+
+.bws-cart-icon-wrap {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 32px;
+}
+
+.bws-cart-badge {
+  position: absolute;
+
+  top: -5px;
+  right: -8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 20px;
+  height: 20px;
+
+  padding: 0 4px;
+
+  border: 2px solid #681e2b;
+  border-radius: 20px;
+
+  background: #e9c66d;
+
+  color: #46121c;
+
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.bws-cart-text {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ========================================
+   CUSTOMER ACCOUNT BUTTON
+======================================== */
+
+.bws-desktop-account {
+  display: flex;
+  align-items: center;
+}
+
+.bws-account-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  min-height: 42px;
+
+  padding: 10px 16px;
+
+  border: 1px solid #e9c66d;
+  border-radius: 7px;
+
+  background: transparent;
+
+  color: #e9c66d;
+
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.bws-account-button:hover {
+  background: #e9c66d;
+
+  color: #46121c;
+}
+
+.bws-account-button:disabled,
+.bws-drawer-auth-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   MOBILE MENU BUTTON
+======================================== */
+
+.bws-nav-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #ffffff;
+
+  cursor: pointer;
+}
+
+.bws-nav-icon-button:hover {
+  background:
+    rgba(255, 255, 255, 0.1);
+}
+
+.bws-mobile-menu-button {
+  display: none;
+}
+
+/* ========================================
+   LOGOUT ERROR
+======================================== */
+
+.bws-navbar-error {
+  padding: 10px 20px;
+
+  background: #fff1e8;
+
+  color: #9f2925;
+
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ========================================
+   MOBILE NAVIGATION DRAWER
+======================================== */
+
+.bws-nav-drawer {
+  position: fixed;
+
+  inset: 0 auto 0 0;
+
+  width: min(340px, 90vw);
+
+  max-width: 100%;
+
+  height: 100vh;
+  height: 100dvh;
+
+  max-height: none;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+
+  background: #fff9e9;
+
+  color: #2c1810;
+
+  overflow: hidden;
+
+  box-shadow:
+    10px 0 50px rgba(0, 0, 0, 0.2);
+}
+
+.bws-nav-drawer[open] {
+  animation:
+    bws-drawer-enter 0.3s ease both;
+}
+
+.bws-nav-drawer::backdrop {
+  background:
+    rgba(20, 9, 6, 0.55);
+}
+
+@keyframes bws-drawer-enter {
+
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+
+}
+
+/* Prevent background scrolling */
+
+body:has(.bws-nav-drawer[open]) {
+  overflow: hidden;
+}
+
+/* ========================================
+   DRAWER PANEL
+======================================== */
+
+.bws-drawer-panel {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ========================================
+   DRAWER HEADER
+======================================== */
+
+.bws-drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  background: #681e2b;
+
+  color: #ffffff;
+
+  padding: 24px 18px;
+}
+
+.bws-drawer-header h2 {
+  margin: 0 0 7px;
+
+  color: #e9c66d;
+
+  font-family:
+    "Playfair Display",
+    Georgia,
+    serif;
+
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.bws-drawer-header p {
+  margin: 0;
+
+  font-size: 9px;
+
+  letter-spacing: 1.2px;
+
+  color: #fff9e9;
+}
+
+/* ========================================
+   DRAWER CLOSE BUTTON
+======================================== */
+
+.bws-drawer-close {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 8px;
+
+  background:
+    rgba(255, 255, 255, 0.1);
+
+  color: #ffffff;
+
+  cursor: pointer;
+}
+
+/* ========================================
+   CUSTOMER INFORMATION
+======================================== */
+
+.bws-drawer-user {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin: 18px 16px 0;
+  padding: 14px;
+
+  background: #ffffff;
+
+  border: 1px solid #e8dacb;
+  border-radius: 12px;
+}
+
+.bws-drawer-user-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 46px;
+  height: 46px;
+
+  border-radius: 50%;
+
+  background: #f7e7e7;
+
+  color: #681e2b;
+}
+
+.bws-drawer-user-info {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 4px;
+}
+
+.bws-drawer-user-info strong {
+  color: #681e2b;
+
+  font-size: 14px;
+
+  overflow-wrap: anywhere;
+}
+
+.bws-drawer-user-info span {
+  color: #796961;
+
+  font-size: 11px;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   DRAWER NAVIGATION LINKS
+======================================== */
+
+.bws-drawer-links {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  padding: 20px 14px;
+}
+
+.bws-drawer-link {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  min-height: 52px;
+
+  padding: 13px 15px;
+
+  border-radius: 9px;
+
+  color: #681e2b;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease;
+}
+
+.bws-drawer-link > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.bws-drawer-link > svg {
+  flex-shrink: 0;
+}
+
+.bws-drawer-link:hover {
+  background: #f2e5dc;
+}
+
+.bws-drawer-active {
+  background: #f0dedc;
+}
+
+/* ========================================
+   DRAWER FOOTER
+======================================== */
+
+.bws-drawer-footer {
+  margin-top: auto;
+
+  padding: 20px 16px
+    calc(20px + env(safe-area-inset-bottom, 0px));
+
+  border-top: 1px solid #e8dacb;
+}
+
+.bws-drawer-auth-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 10px;
+
+  width: 100%;
+  min-height: 48px;
+
+  padding: 12px;
+
+  background: #681e2b;
+
+  color: #ffffff;
+
+  border: 0;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.bws-drawer-auth-button:hover {
+  background: #46121c;
+}
+
+.bws-drawer-error {
+  margin: 0 0 12px;
+
+  color: #a12b25;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   MOBILE BOTTOM NAVIGATION
+======================================== */
+
+.bws-mobile-bottom-nav {
+  display: none;
+}
+
+.bws-bottom-link {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 5px;
+
+  min-width: 0;
+  min-height: 60px;
+
+  padding: 8px 4px;
+
+  color: #796961;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  text-decoration: none;
+}
+
+.bws-bottom-active {
+  color: #681e2b;
+
+  background: #faeee9;
+
+  border-radius: 10px;
+}
+
+.bws-bottom-active svg {
+  stroke-width: 2.2;
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.bws-navbar a:focus-visible,
+.bws-navbar button:focus-visible,
+.bws-nav-drawer a:focus-visible,
+.bws-nav-drawer button:focus-visible,
+.bws-mobile-bottom-nav a:focus-visible {
+  outline: 3px solid #d4af37;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   SMALL DESKTOP
+======================================== */
+
+@media (max-width: 1150px) {
+
+  .bws-navbar-container {
+    gap: 18px;
+    padding: 14px 20px;
+  }
+
+  .bws-desktop-nav {
+    gap: 18px;
+  }
+
+  .bws-navbar-actions {
+    gap: 15px;
+  }
+
+  .bws-logo-text strong {
+    font-size: 21px;
+  }
+
+}
+
+/* ========================================
+   TABLET AND MOBILE
+======================================== */
+
+@media (max-width: 900px) {
+
+  .bws-desktop-nav,
+  .bws-desktop-account {
+    display: none;
+  }
+
+  .bws-mobile-menu-button {
+    display: inline-flex;
+  }
+
+  .bws-navbar-container {
+    display: grid;
+
+    grid-template-columns:
+      44px minmax(0, 1fr) 44px;
+
+    gap: 10px;
+
+    min-height: 68px;
+
+    padding: 10px 16px;
+  }
+
+  .bws-navbar-logo {
+    justify-self: center;
+
+    min-width: 0;
+  }
+
+  .bws-logo-symbol {
+    font-size: 23px;
+  }
+
+  .bws-logo-text strong {
+    font-size: 21px;
+  }
+
+  .bws-logo-text small {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .bws-navbar-actions {
+    justify-content: center;
+    gap: 0;
+  }
+
+  .bws-navbar-cart {
+    justify-content: center;
+
+    width: 44px;
+  }
+
+  .bws-cart-text {
+    display: none;
+  }
+
+  /* Fixed bottom navigation */
+
+  .bws-mobile-bottom-nav {
+    display: grid;
+
+    position: fixed;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 50;
+
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+
+    gap: 5px;
+
+    padding: 5px 8px
+      calc(5px + env(safe-area-inset-bottom, 0px));
+
+    background: #ffffff;
+
+    border-top: 1px solid #e8dacb;
+
+    box-shadow:
+      0 -4px 22px rgba(104, 30, 43, 0.07);
+  }
+
+  /* Prevent the fixed bottom navigation
+     from covering footer or page content. */
+
+  #root:has(.bws-navbar) {
+    padding-bottom:
+      calc(
+        76px +
+        env(safe-area-inset-bottom, 0px)
+      );
+  }
+
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 400px) {
+
+  .bws-navbar-container {
+    gap: 6px;
+
+    padding: 9px 12px;
+  }
+
+  .bws-navbar-topbar {
+    font-size: 9px;
+
+    letter-spacing: 1.2px;
+  }
+
+  .bws-logo-text strong {
+    font-size: 19px;
+
+    letter-spacing: 1.5px;
+  }
+
+  .bws-logo-symbol {
+    font-size: 21px;
+  }
+
+  .bws-logo-text small {
+    font-size: 7px;
+
+    letter-spacing: 2.5px;
+  }
+
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bws-nav-drawer[open] {
+    animation: none;
+  }
+
+  .bws-navbar a,
+  .bws-navbar button,
+  .bws-nav-link::after,
+  .bws-drawer-link {
+    transition: none;
+  }
+
+}

@@ -1,0 +1,86 @@
+.admin-table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px #681e2b0a;
+}
+.admin-table {
+  width: 100%;
+  min-width: 660px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.admin-table th {
+  text-align: left;
+  background: var(--maroon);
+  color: white;
+  white-space: nowrap;
+}
+.admin-table th,
+.admin-table td {
+  padding: 14px 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f0e5d8;
+}
+.admin-table td {
+  overflow-wrap: anywhere;
+}
+.admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.admin-table tbody tr:hover {
+  background: #fffaf2;
+}
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.edit-btn,
+.delete-btn {
+  white-space: nowrap;
+  font-size: 13px;
+  padding: 8px 13px;
+}
+.delete-btn {
+  background: #ae2939;
+}
+.admin-product-image {
+  width: 90px;
+  height: 80px;
+  object-fit: contain;
+  background: #fff8e7;
+  border-radius: 8px;
+  display: block;
+}
+.no-product-image {
+  color: #745d5c;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.variant-list {
+  display: grid;
+  gap: 4px;
+  white-space: nowrap;
+}
+.pin-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pin-code {
+  background: #f6e8d6;
+  padding: 4px 7px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.order-status {
+  display: inline-block;
+  text-transform: capitalize;
+  background: #f5e4d0;
+  color: var(--maroon);
+  border-radius: 7px;
+  padding: 5px 8px;
+}

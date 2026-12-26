@@ -1,0 +1,80 @@
+.admin-modal .products-fields {
+  --edit-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* =========================
+   PRODUCT VARIANTS
+========================= */
+
+.admin-modal .variant-section {
+  padding: 18px;
+  border: 1px solid #e8dfda;
+  border-radius: 12px;
+  background: #fdfaf7;
+}
+
+.admin-modal .variant-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-modal .variant-heading h3 {
+  margin: 0;
+  font-size: 17px;
+  color: #681e2b;
+}
+
+.admin-modal .variant-heading button {
+  background: #681e2b;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.admin-modal .variant-row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    auto;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.admin-modal .variant-row:last-child {
+  margin-bottom: 0;
+}
+
+.admin-modal .remove-variant {
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fff1f2;
+  color: #b91c1c;
+  cursor: pointer;
+}
+
+
+@media (max-width: 768px) {
+  .admin-modal .variant-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-modal .variant-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-modal .variant-heading {
+    flex-wrap: wrap;
+  }
+}

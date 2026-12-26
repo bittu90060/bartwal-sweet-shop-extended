@@ -1,0 +1,279 @@
+/* =========================
+   POPUP CONTAINER
+========================= */
+
+.admin-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(850px, calc(100% - 32px));
+  max-width: 850px;
+  max-height: 90vh;
+  max-height: 90dvh;
+  border: none;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #30201d;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  animation: popupOpen 0.22s ease;
+}
+
+.admin-modal::backdrop {
+  background: rgba(20, 10, 10, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes popupOpen {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================
+   FORM CONTAINER
+========================= */
+
+.admin-modal .admin-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  max-height: 90vh;
+  max-height: 90dvh;
+  padding: 0;
+  margin: 0;
+  background: #ffffff;
+  border: none;
+  border-radius: 18px;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+/* =========================
+   POPUP HEADER
+========================= */
+
+.admin-modal .form-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 28px;
+  border-bottom: 1px solid #eee5df;
+  flex-shrink: 0;
+}
+
+.admin-modal .form-heading h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #681e2b;
+}
+
+.admin-modal .form-heading p {
+  margin: 0;
+  font-size: 14px;
+  color: #777;
+}
+
+.admin-modal .close-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: #f4eeee;
+  color: #681e2b;
+  font-size: 26px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-modal .close-form:hover {
+  background: #681e2b;
+  color: #ffffff;
+}
+
+/* =========================
+   SCROLLABLE BODY
+========================= */
+
+.admin-modal .modal-body {
+  padding: 26px 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  flex: 1;
+}
+
+.admin-modal .modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.admin-modal .modal-body::-webkit-scrollbar-thumb {
+  background: #c9b6b8;
+  border-radius: 10px;
+}
+
+.admin-modal .form-fieldset {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  border: none;
+}
+
+
+.admin-modal .modal-error {
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fff1f2;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+/* =========================
+   POPUP FOOTER
+========================= */
+
+.admin-modal .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 28px;
+  margin: 0;
+  border-top: 1px solid #eee5df;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.admin-modal .form-actions button {
+  min-height: 44px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-modal .save-btn {
+  background: #681e2b;
+  color: #ffffff;
+}
+
+.admin-modal .save-btn:hover {
+  background: #4e1420;
+}
+
+.admin-modal .cancel-btn {
+  background: #eeeeee;
+  color: #333333;
+}
+
+.admin-modal .cancel-btn:hover {
+  background: #dddddd;
+}
+
+.admin-modal button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-modal button:focus-visible {
+  outline: 2px solid #681e2b;
+  outline-offset: 3px;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .admin-modal {
+    width: calc(100% - 24px);
+  }
+
+  .admin-modal .form-heading {
+    padding: 20px;
+  }
+
+  .admin-modal .modal-body {
+    padding: 20px;
+  }
+
+  .admin-modal .form-actions {
+    padding: 16px 20px;
+  }
+
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 480px) {
+  .admin-modal {
+    width: calc(100% - 20px);
+    border-radius: 12px;
+    max-height: 94dvh;
+  }
+
+  .admin-modal .admin-edit-form {
+    max-height: 94dvh;
+  }
+
+  .admin-modal .form-heading {
+    padding: 16px;
+  }
+
+  .admin-modal .form-heading h2 {
+    font-size: 20px;
+  }
+
+  .admin-modal .form-heading p {
+    font-size: 12px;
+  }
+
+  .admin-modal .modal-body {
+    padding: 16px;
+  }
+
+
+  .admin-modal .form-actions {
+    padding: 14px 16px;
+  }
+
+  .admin-modal .form-actions button {
+    flex: 1;
+    padding: 12px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-modal {
+    animation: none;
+  }
+
+  .admin-modal * {
+    transition: none;
+  }
+}

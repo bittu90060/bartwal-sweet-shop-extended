@@ -1,0 +1,229 @@
+.delivery-progress-card {
+  background: #fffdf9;
+  border: 1px solid #e8ddd2;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 18px rgba(104, 30, 43, 0.05);
+}
+
+.delivery-progress-card h3 {
+  color: #681e2b;
+  margin: 0 0 20px;
+  font-size: 21px;
+}
+
+/* DELIVERY ETA */
+
+.delivery-eta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: #fbf4e8;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.delivery-eta-icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  background: #681e2b;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 30px;
+}
+
+.delivery-eta-text {
+  min-width: 0;
+}
+
+.delivery-eta-text strong {
+  display: block;
+  color: #681e2b;
+  font-size: 25px;
+  margin-bottom: 6px;
+}
+
+.delivery-eta-text p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #777;
+  margin: 0;
+}
+
+/* PROGRESS HEADING */
+
+.delivery-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.delivery-progress-heading span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+}
+
+.delivery-progress-heading strong {
+  font-size: 21px;
+  color: #681e2b;
+}
+
+/* ANIMATED PROGRESS BAR */
+
+.delivery-progress-track {
+  height: 11px;
+  width: 100%;
+  background: #eee6dc;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.delivery-progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #681e2b,
+    #a54c5c
+  );
+  border-radius: 20px;
+  transition: width 0.8s ease;
+}
+
+.delivered-fill {
+  background: #15803d;
+}
+
+/* DELIVERY STAGES */
+
+.delivery-stage-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin-top: 20px;
+}
+
+.delivery-stage {
+  text-align: center;
+  min-width: 0;
+}
+
+.delivery-stage-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background: #eee7dd;
+  color: #999;
+  font-size: 18px;
+}
+
+.delivery-stage span {
+  font-size: 11px;
+  color: #999;
+  overflow-wrap: anywhere;
+}
+
+.delivery-stage-completed .delivery-stage-icon {
+  background: #15803d;
+  color: #ffffff;
+}
+
+.delivery-stage-completed span {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.delivery-stage-active .delivery-stage-icon {
+  background: #681e2b;
+  color: #ffffff;
+  animation: delivery-progress-pulse 1.8s infinite;
+}
+
+.delivery-stage-active span {
+  color: #681e2b;
+  font-weight: 700;
+}
+
+/* NOTE */
+
+.delivery-progress-note {
+  margin: 20px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #777;
+}
+
+.delivery-estimate-warning {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* ANIMATION */
+
+@keyframes delivery-progress-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(104, 30, 43, 0.25);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(104, 30, 43, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(104, 30, 43, 0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+  .delivery-progress-card {
+    padding: 15px;
+  }
+
+  .delivery-eta {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .delivery-eta-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 23px;
+  }
+
+  .delivery-eta-text strong {
+    font-size: 20px;
+  }
+
+  .delivery-stage-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  .delivery-stage span {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .delivery-stage-active .delivery-stage-icon {
+    animation: none;
+  }
+
+  .delivery-progress-fill {
+    transition: none;
+  }
+}

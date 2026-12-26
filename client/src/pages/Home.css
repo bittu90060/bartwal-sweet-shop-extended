@@ -1,0 +1,678 @@
+
+/* ========================================
+   BARTWAL SWEET SHOP
+   PREMIUM HOMEPAGE — TASK 9.1
+======================================== */
+
+.bws-home {
+  --home-maroon: #681e2b;
+  --home-maroon-dark: #46121c;
+  --home-gold: #e9c66d;
+  --home-cream: #fff9e9;
+  --home-text: #2c1810;
+  --home-muted: #796961;
+  --home-border: #e8dacb;
+
+  width: 100%;
+  min-width: 0;
+  color: var(--home-text);
+}
+
+.bws-home *,
+.bws-home *::before,
+.bws-home *::after {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.bws-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: 420px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 95% 15%,
+      rgba(212, 175, 55, 0.14),
+      transparent 40%
+    ),
+    linear-gradient(
+      120deg,
+      #46121c,
+      #681e2b 65%,
+      #873542
+    );
+
+  color: white;
+  border-radius: 28px;
+
+  box-shadow:
+    0 18px 45px rgba(104, 30, 43, 0.14);
+}
+
+.bws-hero-with-image {
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(0, 0.95fr);
+}
+
+/* ========================================
+   HERO CONTENT
+======================================== */
+
+.bws-hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 60px 44px;
+
+  animation:
+    bws-fade-up 0.7s ease both;
+}
+
+.bws-hero-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--home-gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 22px;
+}
+
+.bws-hero-content h1 {
+  max-width: 650px;
+  margin: 0 0 22px;
+
+  color: #ffffff;
+
+  font-family:
+    "Playfair Display",
+    Georgia,
+    serif;
+
+  font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+}
+
+.bws-hero-description {
+  max-width: 480px;
+  margin: 0 0 30px;
+
+  color: #f4e5dc;
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.bws-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bws-primary-button,
+.bws-secondary-button,
+.bws-outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 48px;
+  padding: 13px 22px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.bws-primary-button {
+  background: var(--home-gold);
+  color: var(--home-maroon-dark);
+}
+
+.bws-primary-button:hover {
+  background: #f5d991;
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.bws-secondary-button {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: white;
+}
+
+.bws-secondary-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.bws-outline-button {
+  color: var(--home-maroon);
+  border-color: var(--home-maroon);
+  background: transparent;
+}
+
+.bws-outline-button:hover {
+  background: var(--home-maroon);
+  color: white;
+}
+
+/* ========================================
+   HERO IMAGE
+======================================== */
+
+.bws-hero-visual {
+  position: relative;
+  align-self: stretch;
+  min-height: 400px;
+  overflow: hidden;
+  background: #794732;
+}
+
+.bws-hero-visual img {
+  display: block;
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  animation:
+    bws-image-enter 1s ease both;
+
+  transition: transform 0.6s ease;
+}
+
+.bws-hero-visual:hover img {
+  transform: scale(1.035);
+}
+
+/* ========================================
+   CUSTOMER FEATURE CARDS
+======================================== */
+
+.bws-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  margin-top: 24px;
+}
+
+.bws-feature-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+  padding: 22px 18px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--home-border);
+  border-radius: 16px;
+
+  color: var(--home-text);
+  text-decoration: none;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.bws-feature-card:hover {
+  transform: translateY(-4px);
+  border-color: #c7a66b;
+
+  box-shadow:
+    0 12px 25px rgba(104, 30, 43, 0.08);
+}
+
+.bws-feature-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 52px;
+  height: 52px;
+
+  background: #f7ebe9;
+  color: var(--home-maroon);
+
+  border-radius: 15px;
+}
+
+.bws-feature-content {
+  min-width: 0;
+}
+
+.bws-feature-content h2 {
+  margin: 0 0 5px;
+  color: var(--home-maroon);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.bws-feature-content p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--home-muted);
+}
+
+/* ========================================
+   CATEGORY SECTION
+======================================== */
+
+.bws-categories-section {
+  scroll-margin-top: 110px;
+  margin: 56px 0 35px;
+}
+
+.bws-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+
+  margin-bottom: 24px;
+}
+
+.bws-section-header h2 {
+  font-family:
+    "Playfair Display",
+    Georgia,
+    serif;
+
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 600;
+  color: var(--home-maroon);
+
+  margin: 0 0 8px;
+}
+
+.bws-section-header p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--home-muted);
+}
+
+.bws-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--home-maroon);
+
+  text-decoration: none;
+}
+
+.bws-text-link:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   DYNAMIC CATEGORY CARDS
+======================================== */
+
+.bws-category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bws-category-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  min-width: 0;
+  min-height: 76px;
+
+  padding: 18px 20px;
+
+  background: #ffffff;
+  color: var(--home-maroon);
+
+  border: 1px solid var(--home-border);
+  border-radius: 14px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.bws-category-card span {
+  overflow-wrap: anywhere;
+}
+
+.bws-category-card svg {
+  flex-shrink: 0;
+}
+
+.bws-category-card:hover {
+  background: var(--home-maroon);
+  color: #ffffff;
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 22px rgba(104, 30, 43, 0.15);
+}
+
+.bws-category-empty {
+  padding: 22px 0;
+}
+
+/* ========================================
+   EXISTING SHOP COLLECTION
+======================================== */
+
+.bws-collection {
+  width: 100%;
+  min-width: 0;
+
+  margin: 30px 0 48px;
+
+  scroll-margin-top: 110px;
+}
+
+/* ========================================
+   BOTTOM PROMOTIONAL BANNER
+======================================== */
+
+.bws-bottom-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 25px;
+
+  padding: 38px;
+
+  background:
+    linear-gradient(
+      120deg,
+      #fff0d7,
+      #fff9ee
+    );
+
+  border: 1px solid #e8d4aa;
+  border-radius: 22px;
+
+  margin-bottom: 20px;
+}
+
+.bws-bottom-banner h2 {
+  margin: 0 0 10px;
+
+  color: var(--home-maroon);
+
+  font-family:
+    "Playfair Display",
+    Georgia,
+    serif;
+
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.bws-bottom-banner p {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.bws-home a:focus-visible,
+.bws-home button:focus-visible {
+  outline: 3px solid #c38b20;
+  outline-offset: 4px;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes bws-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bws-image-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1000px) {
+
+  .bws-hero-content {
+    padding: 45px 30px;
+  }
+
+  .bws-hero-content h1 {
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+  }
+
+  .bws-feature-card {
+    padding: 18px 14px;
+    gap: 10px;
+  }
+
+  .bws-feature-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .bws-category-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ========================================
+   SMALL TABLET AND MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+  .bws-hero,
+  .bws-hero-with-image {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .bws-hero-content {
+    padding: 42px 28px;
+  }
+
+  .bws-hero-visual {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .bws-features {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .bws-feature-card {
+    padding: 16px;
+  }
+
+  .bws-category-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .bws-categories-section {
+    margin-top: 38px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 480px) {
+
+  .bws-hero {
+    border-radius: 18px;
+  }
+
+  .bws-hero-content {
+    padding: 34px 22px;
+  }
+
+  .bws-hero-location {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    margin-bottom: 18px;
+  }
+
+  .bws-hero-content h1 {
+    font-size: 2.45rem;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .bws-hero-description {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+  }
+
+  .bws-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .bws-hero-actions a {
+    width: 100%;
+  }
+
+  .bws-hero-visual {
+    aspect-ratio: 4 / 3;
+  }
+
+  .bws-section-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bws-category-grid {
+    gap: 10px;
+  }
+
+  .bws-category-card {
+    padding: 14px;
+    min-height: 70px;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .bws-category-card svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .bws-bottom-banner {
+    padding: 25px 20px;
+    border-radius: 16px;
+  }
+
+  .bws-bottom-banner .bws-primary-button {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION SUPPORT
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bws-hero-content,
+  .bws-hero-visual img {
+    animation: none;
+  }
+
+  .bws-home a,
+  .bws-hero-visual img {
+    transition: none;
+  }
+
+  .bws-primary-button:hover,
+  .bws-secondary-button:hover,
+  .bws-feature-card:hover,
+  .bws-category-card:hover,
+  .bws-hero-visual:hover img {
+    transform: none;
+  }
+
+}
+  

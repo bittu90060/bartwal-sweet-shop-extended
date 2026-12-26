@@ -1,0 +1,426 @@
+
+/* ========================================
+   PREMIUM PRODUCT CARDS
+   BARTWAL SWEET SHOP
+======================================== */
+
+.bws-product-card {
+  --product-maroon: #681e2b;
+  --product-maroon-dark: #46121c;
+  --product-text: #2c1810;
+  --product-muted: #796961;
+  --product-border: #ebdfd5;
+
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid var(--product-border);
+  border-radius: 18px;
+
+  box-shadow:
+    0 5px 20px rgba(72, 35, 24, 0.035);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.bws-product-card:hover {
+  transform: translateY(-6px);
+
+  border-color: #d2ad86;
+
+  box-shadow:
+    0 16px 34px rgba(104, 30, 43, 0.13);
+}
+
+/* ========================================
+   PRODUCT CARD LINK
+======================================== */
+
+.bws-product-card-link {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ========================================
+   PRODUCT IMAGE
+======================================== */
+
+.bws-product-image {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 5 / 4;
+
+  overflow: hidden;
+
+  background: #f9f0e4;
+}
+
+.bws-product-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition:
+    transform 0.6s ease;
+}
+
+.bws-product-card:hover
+.bws-product-image img {
+  transform: scale(1.07);
+}
+
+/* ========================================
+   MISSING IMAGE PLACEHOLDER
+======================================== */
+
+.bws-product-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  gap: 10px;
+
+  color: #a48d80;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fff8eb,
+      #eee1d3
+    );
+}
+
+.bws-product-image-placeholder span {
+  font-size: 11px;
+}
+
+/* ========================================
+   FOOD INDICATORS
+======================================== */
+
+.bws-product-food-badge {
+  position: absolute;
+
+  top: 12px;
+  left: 12px;
+
+  padding: 6px;
+
+  border-radius: 5px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.bws-food-mark {
+  display: grid;
+  place-items: center;
+
+  width: 18px;
+  height: 18px;
+
+  border: 1.5px solid currentColor;
+}
+
+.bws-food-mark::after {
+  content: "";
+
+  width: 10px;
+  height: 10px;
+
+  background: currentColor;
+
+  border-radius: 50%;
+}
+
+.bws-veg-mark {
+  color: #15803d;
+}
+
+.bws-nonveg-mark {
+  color: #a12b28;
+}
+
+.bws-nonveg-mark::after {
+  border-radius: 0;
+  clip-path:
+    polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* ========================================
+   SUGAR FREE LABEL
+======================================== */
+
+.bws-product-sugar-badge {
+  position: absolute;
+
+  top: 13px;
+  right: 10px;
+
+  padding: 6px 9px;
+
+  background: #eff9ee;
+  color: #216b32;
+
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ========================================
+   PRODUCT CONTENT
+======================================== */
+
+.bws-product-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  min-width: 0;
+
+  padding: 18px;
+}
+
+.bws-product-name {
+  margin: 0 0 6px;
+
+  color: var(--product-maroon);
+
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.bws-product-origin {
+  margin: 0 0 8px;
+
+  font-size: 12px;
+  color: var(--product-muted);
+}
+
+.bws-product-weights {
+  margin: 0 0 14px;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  color: var(--product-muted);
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   PRODUCT PRICE
+======================================== */
+
+.bws-product-price-row {
+  display: flex;
+  align-items: center;
+
+  margin-top: auto;
+  margin-bottom: 15px;
+}
+
+.bws-price-from {
+  display: block;
+
+  margin-bottom: 2px;
+
+  font-size: 11px;
+  color: var(--product-muted);
+}
+
+.bws-product-price {
+  color: var(--product-maroon);
+
+  font-size: 25px;
+  font-weight: 750;
+
+  line-height: 1.3;
+}
+
+/* ========================================
+   VIEW PRODUCT BUTTON
+======================================== */
+
+.bws-product-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: 100%;
+  min-height: 44px;
+
+  padding: 11px 12px;
+
+  background: var(--product-maroon);
+
+  color: white;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+
+  transition:
+    background 0.25s ease;
+}
+
+.bws-product-action svg {
+  flex-shrink: 0;
+
+  transition:
+    transform 0.25s ease;
+}
+
+.bws-product-card:hover
+.bws-product-action {
+  background:
+    var(--product-maroon-dark);
+}
+
+.bws-product-card:hover
+.bws-product-action svg {
+  transform: translateX(3px);
+}
+
+.bws-product-action-disabled {
+  background: #8a807b;
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.bws-product-card:focus-within {
+  outline: 3px solid #c38b20;
+  outline-offset: 3px;
+}
+
+.bws-product-card-link:focus-visible {
+  outline: none;
+}
+
+/* ========================================
+   MOBILE PRODUCT CARDS
+======================================== */
+
+@media (max-width: 600px) {
+
+  .bws-product-card {
+    border-radius: 12px;
+  }
+
+  .bws-product-content {
+    padding: 12px;
+  }
+
+  .bws-product-name {
+    font-size: 15px;
+  }
+
+  .bws-product-origin,
+  .bws-product-weights {
+    font-size: 11px;
+  }
+
+  .bws-product-price {
+    font-size: 21px;
+  }
+
+  .bws-product-action {
+    min-height: 42px;
+
+    padding: 9px 6px;
+
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .bws-product-action svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .bws-product-food-badge {
+    top: 8px;
+    left: 8px;
+
+    padding: 4px;
+  }
+
+  .bws-product-sugar-badge {
+    top: 8px;
+    right: 7px;
+
+    font-size: 8px;
+    padding: 5px 6px;
+  }
+
+  .bws-food-mark {
+    width: 15px;
+    height: 15px;
+  }
+
+  .bws-food-mark::after {
+    width: 8px;
+    height: 8px;
+  }
+
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bws-product-card,
+  .bws-product-image img,
+  .bws-product-action,
+  .bws-product-action svg {
+    transition: none;
+  }
+
+  .bws-product-card:hover,
+  .bws-product-card:hover
+  .bws-product-image img,
+  .bws-product-card:hover
+  .bws-product-action svg {
+    transform: none;
+  }
+
+}

@@ -1,0 +1,21 @@
+.inventory-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.summary-card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 12px #681e2b08;
+}
+.summary-card p {
+  color: #745d5c;
+  font-size: 14px;
+}
+.summary-card h2 {
+  font-size: 32px;
+  margin-top: 8px;
+}

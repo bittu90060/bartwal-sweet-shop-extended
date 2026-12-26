@@ -1,0 +1,435 @@
+/* ========================================
+   ADVANCED ADMIN TABLE
+======================================== */
+
+.advanced-admin-table {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   TABLE CONTROLS
+======================================== */
+
+.table-control-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 2px;
+}
+
+.table-control-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.table-page-size {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #351d20;
+}
+
+.table-page-size select {
+  width: 75px;
+  padding: 9px 12px;
+  border: 1px solid #d9c4a9;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.table-control-left select {
+  min-height: 42px;
+  text-transform: capitalize;
+}
+
+/* ========================================
+   CSV EXPORT BUTTON
+======================================== */
+
+.export-csv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 12px 18px;
+
+  background-color: #18733f;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.export-csv-btn:hover {
+  background-color: #125a30;
+}
+
+.export-csv-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   TABLE CONTAINER
+======================================== */
+
+.admin-table-container {
+  width: 100%;
+  overflow-x: auto;
+
+  background: #ffffff;
+
+  border: 1px solid #e5d5c0;
+  border-radius: 14px;
+
+  box-shadow: 0 4px 18px #681e2b0a;
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 660px;
+
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.admin-table th {
+  background-color: #681e2b;
+  color: #ffffff;
+
+  text-align: left;
+  white-space: nowrap;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 15px 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f0e5d8;
+}
+
+.admin-table td {
+  overflow-wrap: anywhere;
+}
+
+.admin-table tbody tr:nth-child(even) {
+  background-color: #faf8f3;
+}
+
+.admin-table tbody tr:hover {
+  background-color: #fff3e3;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ========================================
+   SORTABLE TABLE HEADER
+======================================== */
+
+.table-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+
+  width: 100%;
+
+  background: transparent;
+  color: #ffffff;
+
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+
+  font-size: inherit;
+  font-weight: inherit;
+
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.table-sort-btn:hover {
+  background: transparent;
+  color: #ffe4bd;
+}
+
+.table-sort-btn:focus-visible {
+  outline: 2px solid #ffe4bd;
+  outline-offset: 4px;
+}
+
+.table-sort-btn svg {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   EDIT AND DELETE BUTTONS
+======================================== */
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 10px 15px;
+
+  border: none;
+  border-radius: 6px;
+
+  color: #ffffff;
+  font-size: 13px;
+
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background-color: #681e2b;
+}
+
+.edit-btn:hover {
+  background-color: #50141f;
+}
+
+.delete-btn {
+  background-color: #dc2626;
+}
+
+.delete-btn:hover {
+  background-color: #b91c1c;
+}
+
+/* ========================================
+   PRODUCT IMAGE
+======================================== */
+
+.admin-product-image {
+  display: block;
+
+  width: 90px;
+  height: 80px;
+
+  object-fit: contain;
+
+  background-color: #fff8e7;
+  border-radius: 8px;
+}
+
+.no-product-image {
+  color: #745d5c;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ========================================
+   PRODUCT VARIANTS
+======================================== */
+
+.variant-list {
+  display: grid;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+/* ========================================
+   PIN CODE
+======================================== */
+
+.pin-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pin-code {
+  padding: 4px 7px;
+
+  background: #f6e8d6;
+  color: #681e2b;
+
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+/* ========================================
+   ORDER STATUS
+======================================== */
+
+.order-status {
+  display: inline-block;
+
+  background: #f5e4d0;
+  color: #681e2b;
+
+  border-radius: 7px;
+  padding: 5px 8px;
+
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.admin-table .table-empty {
+  padding: 40px 20px;
+
+  text-align: center;
+  color: #745d5c;
+}
+
+/* ========================================
+   PAGINATION FOOTER
+======================================== */
+
+.table-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 15px;
+
+  padding: 15px;
+
+  background: #ffffff;
+
+  border: 1px solid #eee5d8;
+  border-radius: 10px;
+}
+
+.table-pagination p {
+  font-size: 13px;
+  color: #745d5c;
+}
+
+.table-pagination strong {
+  color: #681e2b;
+}
+
+/* ========================================
+   PAGINATION BUTTONS
+======================================== */
+
+.pagination-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pagination-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+
+  background: #ffffff;
+  color: #681e2b;
+
+  border: 1px solid #e5d5c0;
+  border-radius: 6px;
+
+  font-size: 13px;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.pagination-buttons button:hover {
+  background-color: #fff1de;
+}
+
+.pagination-buttons button.active-page {
+  background-color: #681e2b;
+  border-color: #681e2b;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.pagination-buttons button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+  .admin-table {
+    font-size: 13px;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 12px 10px;
+  }
+
+  .table-pagination {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .pagination-buttons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .table-control-bar {
+    align-items: flex-start;
+  }
+
+  .table-control-left {
+    gap: 10px;
+    width: 100%;
+  }
+
+  .pagination-buttons button {
+    min-width: 30px;
+    height: 33px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .admin-product-image {
+    width: 65px;
+    height: 65px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagination-buttons button,
+  .export-csv-btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,217 @@
+.reconciliation-panel {
+  background: #fffdf8;
+  padding: 24px;
+  border: 1px solid #e9dfd3;
+  border-radius: 14px;
+  margin: 24px 0;
+}
+
+.reconciliation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.reconciliation-header h2 {
+  color: #681e2b;
+  margin: 0;
+  font-size: 23px;
+}
+
+.reconciliation-refresh {
+  background: #681e2b;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.reconciliation-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* SUMMARY CARDS */
+
+.reconciliation-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.reconciliation-card {
+  background: #ffffff;
+  border: 1px solid #ede3d8;
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reconciliation-card span {
+  color: #777777;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.reconciliation-card strong {
+  font-size: 30px;
+  color: #681e2b;
+}
+
+.recon-green strong {
+  color: #15803d;
+}
+
+.recon-orange strong {
+  color: #b45309;
+}
+
+.recon-red strong {
+  color: #dc2626;
+}
+
+/* TOOLBAR */
+
+.reconciliation-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.reconciliation-toolbar input,
+.reconciliation-toolbar select {
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid #dcd4c9;
+  border-radius: 7px;
+  background: #ffffff;
+}
+
+.reconciliation-toolbar input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* TABLE */
+
+.reconciliation-table-wrap {
+  overflow-x: auto;
+}
+
+.reconciliation-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+.reconciliation-table th {
+  background: #681e2b;
+  color: #ffffff;
+  padding: 13px;
+  text-align: left;
+}
+
+.reconciliation-table td {
+  padding: 13px;
+  border-bottom: 1px solid #eee5da;
+  background: #ffffff;
+  font-size: 13px;
+}
+
+.reconciliation-table td:nth-child(3) {
+  text-transform: capitalize;
+}
+
+/* STATUS BADGES */
+
+.recon-badge {
+  display: inline-block;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.recon-confirmed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.recon-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.recon-requires_review,
+.recon-inconsistent,
+.recon-invalid {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.recon-cancelled {
+  background: #eeeeee;
+  color: #555555;
+}
+
+.reconciliation-empty {
+  text-align: center;
+  color: #777777;
+}
+
+.reconciliation-error {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 12px;
+  border-radius: 7px;
+}
+
+.reconciliation-note {
+  font-size: 13px;
+  color: #777777;
+  margin-top: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .reconciliation-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .reconciliation-panel {
+    padding: 14px;
+  }
+
+  .reconciliation-header h2 {
+    font-size: 18px;
+  }
+
+  .reconciliation-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .reconciliation-card {
+    padding: 12px;
+  }
+
+  .reconciliation-card strong {
+    font-size: 24px;
+  }
+
+  .reconciliation-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
