@@ -1,11 +1,20 @@
 import "dotenv/config";
+
 import express from "express";
+
+import Razorpay from "razorpay";
 
 import { API_PREFIX } from "./constants/index.js";
 
-// Middlewares
+import { Order } from "./models/index.js";
+
+// ========================================
+// SECURITY MIDDLEWARE
+// ========================================
+
 import {
   configureSecurity,
+  configureBodyParsing,
 } from "./middlewares/security.js";
 
 import {
@@ -28,54 +37,197 @@ import {
   errorHandler,
 } from "./middlewares/errorHandler.js";
 
-// Routes
+// ========================================
+// ROUTES
+// ========================================
+
 import shop from "./routes/shop.js";
+
 import health from "./routes/health.js";
 
-const app = express();
+import {
+  createPaymentWebhookRouter,
+} from "./routes/paymentWebhook.js";
 
-// ==============================
-// SECURITY & GLOBAL MIDDLEWARE
-// ==============================
+import { fail } from "./routes/routeUtils.js";
 
-configureSecurity(app);
+// ========================================
+// ORDER PAYMENT SERVICE
+// ========================================
 
-// ==============================
-// API RATE LIMIT
-// ==============================
+import {
+  finalizeCapturedOrder,
+} from "./services/orderPayment.service.js";
 
-app.use(API_PREFIX, apiLimiter);
+// ========================================
+// TEST MODE WEBHOOK DEPENDENCIES
+// ========================================
 
-// ==============================
-// HEALTH CHECK
-// ==============================
+function createTestWebhookDependencies() {
+  const keyId =
+    process.env.RAZORPAY_KEY_ID?.trim();
 
-app.use(API_PREFIX, health);
+  const keySecret =
+    process.env.RAZORPAY_SECRET?.trim();
 
-// ==============================
-// INPUT VALIDATION
-// ==============================
+  const webhookSecret =
+    process.env.RAZORPAY_WEBHOOK_SECRET?.trim();
 
-app.use(validateInput);
+  // Live payment configuration is not allowed.
 
-// ==============================
-// DATABASE CHECK
-// ==============================
+  const configured = Boolean(
+    keyId?.startsWith("rzp_test_") &&
+    keySecret &&
+    webhookSecret
+  );
 
-app.use(API_PREFIX, databaseCheck);
+  let gateway;
 
-// ==============================
-// API ROUTES
-// ==============================
+  function getTestGateway() {
+    if (!configured) {
+      throw fail(
+        503,
+        "Test payment webhook is unavailable"
+      );
+    }
 
-app.use(API_PREFIX, shop);
+    if (!gateway) {
+      gateway = new Razorpay({
+        key_id: keyId,
 
-// ==============================
-// ERROR HANDLING
-// ==============================
+        key_secret: keySecret,
+      });
+    }
 
-app.use(notFound);
+    return gateway;
+  }
 
-app.use(errorHandler);
+  return {
+    secret: configured
+      ? webhookSecret
+      : undefined,
+
+    // ========================================
+    // FIND EXISTING ORDER
+    // ========================================
+
+    findOrder: async (razorpayOrderId) => {
+      if (Order.db.readyState !== 1) {
+        throw fail(
+          503,
+          "Database temporarily unavailable"
+        );
+      }
+
+      return Order.findOne({
+        razorpayOrder: razorpayOrderId,
+      });
+    },
+
+    // ========================================
+    // FETCH EXISTING TEST PAYMENT
+    // ========================================
+
+    fetchPayment: async (paymentId) => {
+      return getTestGateway().payments.fetch(
+        paymentId
+      );
+    },
+
+    // ========================================
+    // EXISTING ORDER FINALIZATION
+    // ========================================
+
+    finalizeOrder: finalizeCapturedOrder,
+  };
+}
+
+// ========================================
+// CREATE EXPRESS APPLICATION
+// ========================================
+
+// Dependency injection allows integration
+// tests to run without MongoDB connections
+// or external payment requests.
+
+export function createApp({
+  paymentWebhookDependencies =
+    createTestWebhookDependencies(),
+} = {}) {
+  const app = express();
+
+  // ========================================
+  // SECURITY AND GLOBAL MIDDLEWARE
+  // ========================================
+
+  configureSecurity(app);
+
+  // ========================================
+  // API RATE LIMIT
+  // ========================================
+
+  app.use(API_PREFIX, apiLimiter);
+
+  // ========================================
+  // HEALTH CHECK
+  // ========================================
+
+  app.use(API_PREFIX, health);
+
+  // ========================================
+  // RAW TEST PAYMENT WEBHOOK
+  // ========================================
+
+  // IMPORTANT:
+  // Mount before the general JSON parser.
+
+  app.use(
+    API_PREFIX,
+
+    createPaymentWebhookRouter(
+      paymentWebhookDependencies
+    )
+  );
+
+  // ========================================
+  // GENERAL JSON AND FORM PARSING
+  // ========================================
+
+  configureBodyParsing(app);
+
+  // ========================================
+  // INPUT VALIDATION
+  // ========================================
+
+  app.use(validateInput);
+
+  // ========================================
+  // DATABASE CHECK
+  // ========================================
+
+  app.use(API_PREFIX, databaseCheck);
+
+  // ========================================
+  // MAIN APPLICATION ROUTES
+  // ========================================
+
+  app.use(API_PREFIX, shop);
+
+  // ========================================
+  // ERROR HANDLING
+  // ========================================
+
+  app.use(notFound);
+
+  app.use(errorHandler);
+
+  return app;
+}
+
+// ========================================
+// DEFAULT APPLICATION
+// ========================================
+
+const app = createApp();
 
 export default app;

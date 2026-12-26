@@ -17,41 +17,60 @@ import {
   registerShutdown,
 } from "./utils/shutdown.js";
 
-// ==============================
+// ========================================
 // START SERVER
-// ==============================
+// ========================================
 
 async function startServer() {
   try {
-    // Connect MongoDB
+    // CONNECT MONGODB
+
     await connectDatabase();
 
-    // Start Express server
-    const server = app.listen(env.port, () => {
-      console.log("\n==============================");
-      console.log("Bartwal Sweet Shop Backend");
-      console.log("==============================");
+    // START EXPRESS SERVER
 
-      console.log(
-        `Server: http://localhost:${env.port}`
-      );
+    const server = app.listen(
+      env.port,
+      "0.0.0.0",
+      () => {
+        console.log(
+          "\n=============================="
+        );
 
-      console.log(
-        `Health: http://localhost:${env.port}${API_PREFIX}/health`
-      );
+        console.log(
+          "Bartwal Sweet Shop Backend"
+        );
 
-      console.log(
-        `Environment: ${
-          env.production ? "Production" : "Development"
-        }`
-      );
+        console.log(
+          "=============================="
+        );
 
-      console.log("Server started successfully");
+        console.log(
+          `Port: ${env.port}`
+        );
 
-      console.log("==============================\n");
-    });
+        console.log(
+          `Environment: ${env.nodeEnv}`
+        );
 
-    // HTTP server errors
+        console.log(
+          `Health endpoint: ${API_PREFIX}/health`
+        );
+
+        console.log(
+          "Server started successfully"
+        );
+
+        console.log(
+          "==============================\n"
+        );
+      }
+    );
+
+    // ====================================
+    // HTTP SERVER ERRORS
+    // ====================================
+
     server.on("error", async (error) => {
       console.error(
         "HTTP Server Error:",
@@ -65,24 +84,26 @@ async function startServer() {
       }
     });
 
-    // Graceful shutdown
+    // ====================================
+    // GRACEFUL SHUTDOWN
+    // ====================================
+
     registerShutdown(server);
 
   } catch (error) {
-    console.error("\nServer startup failed");
+    console.error(
+      "\nServer startup failed"
+    );
 
-    console.error("Error Name:", error.name);
+    console.error(
+      "Error Name:",
+      error.name
+    );
 
     console.error(
       "Error Code:",
       error.code || "N/A"
     );
-
-    if (!env.mongo) {
-      console.error(
-        "Check MONGODB_URI in server/.env"
-      );
-    }
 
     try {
       await disconnectDatabase();
@@ -91,5 +112,9 @@ async function startServer() {
     }
   }
 }
+
+// ========================================
+// INITIALIZE APPLICATION
+// ========================================
 
 startServer();

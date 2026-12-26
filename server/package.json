@@ -1,3 +1,4 @@
+
 {
   "name": "server",
   "private": true,
@@ -5,7 +6,9 @@
   "scripts": {
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
-    "seed": "node src/seed/index.js"
+    "seed": "node src/seed/index.js",
+    "test": "node --test tests/*.test.js",
+    "test:webhook": "node --test tests/webhook.test.js tests/webhookIntegration.test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

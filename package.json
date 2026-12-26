@@ -1,3 +1,4 @@
+
 {
   "name": "bartwal-sweet-shop",
   "version": "1.0.0",
@@ -18,7 +19,8 @@
     "build": "npm run build:client && npm run build:admin",
     "preview:client": "npm run preview -w client",
     "preview:admin": "npm run preview -w admin",
-    "test:server": "cd server && node --test tests/routes.test.js tests/routeUtils.test.js tests/imageLifecycle.test.js tests/payment.test.js tests/webhook.test.js tests/orderStatus.test.js tests/reconciliation.test.js",
+    "test:server": "npm run test -w server",
+    "test:webhook": "npm run test:webhook -w server",
     "test:frontend": "npm --prefix frontend-tests test",
     "test": "npm run test:server && npm run test:frontend",
     "seed": "npm run seed -w server"
