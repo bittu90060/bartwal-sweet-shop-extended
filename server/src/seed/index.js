@@ -67,7 +67,7 @@ const seedDatabase = async () => {
         },
         {
           upsert: true,
-          new: true,
+          returnDocument: "after",
         }
       );
 
@@ -103,7 +103,7 @@ const seedDatabase = async () => {
         },
         {
           upsert: true,
-          new: true,
+          returnDocument: "after",
         }
       );
 
@@ -186,7 +186,7 @@ const seedDatabase = async () => {
         },
         {
           upsert: true,
-          new: true,
+          returnDocument: "after",
         }
       );
 

@@ -90,3 +90,25 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ========================================
+# ADDITIONAL PRIVATE CREDENTIAL PROTECTION
+# ========================================
+
+*adminsdk*
+*serviceAccount*
+*service-account*
+*service_account*
+
+*.pem*
+*.key*
+*.p12*
+*.pfx*
+
+# ========================================
+# LOCAL TEST CONFIGURATION
+# ========================================
+
+.env.test
+.env.test.local
+.env.integration

@@ -235,7 +235,7 @@ export async function advanceOrderStatus({
       },
 
       {
-        new: true,
+        returnDocument: "after",
 
         runValidators: true,
       }

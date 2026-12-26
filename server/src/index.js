@@ -1,12 +1,12 @@
 import "dotenv/config";
 
+import { createServer } from "node:http";
+
 import app from "./app.js";
 
 import { env } from "./config/env.js";
 
-import {
-  API_PREFIX,
-} from "./constants/index.js";
+import { API_PREFIX } from "./constants/index.js";
 
 import {
   connectDatabase,
@@ -18,54 +18,54 @@ import {
 } from "./utils/shutdown.js";
 
 // ========================================
-// START SERVER
+// START HTTP SERVER
+// ========================================
+
+function listenServer(server, host) {
+  return new Promise((resolve, reject) => {
+    function onError(error) {
+      server.off("listening", onListening);
+      reject(error);
+    }
+
+    function onListening() {
+      server.off("error", onError);
+      resolve();
+    }
+
+    server.once("error", onError);
+    server.once("listening", onListening);
+
+    server.listen(env.port, host);
+  });
+}
+
+// ========================================
+// START APPLICATION
 // ========================================
 
 async function startServer() {
+  let server;
+
   try {
-    // CONNECT MONGODB
+    // Connect MongoDB
 
     await connectDatabase();
 
-    // START EXPRESS SERVER
+    // Test server is accessible locally only
 
-    const server = app.listen(
-      env.port,
-      "0.0.0.0",
-      () => {
-        console.log(
-          "\n=============================="
-        );
+    const host =
+      env.nodeEnv === "test"
+        ? "127.0.0.1"
+        : "0.0.0.0";
 
-        console.log(
-          "Bartwal Sweet Shop Backend"
-        );
+    // Create HTTP server
 
-        console.log(
-          "=============================="
-        );
+    server = createServer(app);
 
-        console.log(
-          `Port: ${env.port}`
-        );
+    // Wait for successful port binding
 
-        console.log(
-          `Environment: ${env.nodeEnv}`
-        );
-
-        console.log(
-          `Health endpoint: ${API_PREFIX}/health`
-        );
-
-        console.log(
-          "Server started successfully"
-        );
-
-        console.log(
-          "==============================\n"
-        );
-      }
-    );
+    await listenServer(server, host);
 
     // ====================================
     // HTTP SERVER ERRORS
@@ -90,6 +90,42 @@ async function startServer() {
 
     registerShutdown(server);
 
+    // ====================================
+    // SUCCESS MESSAGE
+    // ====================================
+
+    console.log(
+      "\n=============================="
+    );
+
+    console.log(
+      "Bartwal Sweet Shop Backend"
+    );
+
+    console.log(
+      "=============================="
+    );
+
+    console.log(`Host: ${host}`);
+
+    console.log(`Port: ${env.port}`);
+
+    console.log(
+      `Environment: ${env.nodeEnv}`
+    );
+
+    console.log(
+      `Health endpoint: ${API_PREFIX}/health`
+    );
+
+    console.log(
+      "Server started successfully"
+    );
+
+    console.log(
+      "==============================\n"
+    );
+
   } catch (error) {
     console.error(
       "\nServer startup failed"
@@ -104,6 +140,22 @@ async function startServer() {
       "Error Code:",
       error.code || "N/A"
     );
+
+    if (error.code === "EADDRINUSE") {
+      console.error(
+        `Port ${env.port} is already in use.`
+      );
+
+      console.error(
+        "Stop the existing server before restarting."
+      );
+    }
+
+    if (server?.listening) {
+      await new Promise((resolve) => {
+        server.close(() => resolve());
+      });
+    }
 
     try {
       await disconnectDatabase();

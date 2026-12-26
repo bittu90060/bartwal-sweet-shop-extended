@@ -489,7 +489,7 @@ r.patch(
         updates,
 
         {
-          new: true,
+          returnDocument: "after",
 
           session,
 

@@ -383,7 +383,7 @@ async function sendPendingOtp(email, name) {
 
         {
           upsert: registering,
-          new: true,
+          returnDocument: "after",
           runValidators: true,
         }
       );
@@ -683,7 +683,7 @@ r.post(
           },
 
           {
-            new: true,
+            returnDocument: "after",
           }
         );
 
@@ -1200,7 +1200,7 @@ r.post(
         },
 
         {
-          new: true,
+          returnDocument: "after",
         }
       );
 

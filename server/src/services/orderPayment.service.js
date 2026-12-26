@@ -84,7 +84,7 @@ export async function finalizeCapturedOrder({
       },
 
       {
-        new: true,
+        returnDocument: "after",
 
         runValidators: true,
       }
@@ -157,7 +157,7 @@ export async function finalizeCapturedOrder({
             {
               session,
 
-              new: true,
+              returnDocument: "after",
 
               runValidators: true,
             }

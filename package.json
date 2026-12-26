@@ -1,4 +1,3 @@
-
 {
   "name": "bartwal-sweet-shop",
   "version": "1.0.0",
@@ -23,7 +22,16 @@
     "test:webhook": "npm run test:webhook -w server",
     "test:frontend": "npm --prefix frontend-tests test",
     "test": "npm run test:server && npm run test:frontend",
-    "seed": "npm run seed -w server"
+    "seed": "npm run seed -w server",
+    "seed:test": "npm run seed:test -w server",
+    "test:payment": "npm run test:payment -w server",
+    "dev:test": "npm run dev:test -w server",
+    "test:api": "npm run test:api -w server",
+    "test:admin": "npm run test:admin -w server",
+    "test:manager": "npm run test:manager -w server",
+    "test:integration": "npm run test:integration -w server",
+    "test:api:auth": "npm run test:api:auth -w server",
+    "test:integration:auto": "npm run test:integration:auto -w server"
   },
   "dependencies": {
     "cloudinary": "^2.11.0",
