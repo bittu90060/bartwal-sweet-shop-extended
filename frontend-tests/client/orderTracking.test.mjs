@@ -1,4 +1,3 @@
-
 import test from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -8,18 +7,13 @@ import { chromium } from "playwright";
 // ========================================
 
 const CLIENT_URL = new URL(
-  process.env.TEST_CLIENT_URL ||
-    "http://localhost:5173"
+  process.env.TEST_CLIENT_URL || "http://localhost:5173",
 );
 
 const ORDER_ID = "000000000000000000000051";
 const OTHER_ID = "000000000000000000000052";
 
-if (
-  !["localhost", "127.0.0.1", "[::1]"].includes(
-    CLIENT_URL.hostname
-  )
-) {
+if (!["localhost", "127.0.0.1", "[::1]"].includes(CLIENT_URL.hostname)) {
   throw new Error("Use a local development server.");
 }
 
@@ -30,13 +24,9 @@ if (
 function createOrder(status = "paid") {
   const now = new Date();
 
-  const createdAt = new Date(
-    now.getTime() - 120000
-  ).toISOString();
+  const createdAt = new Date(now.getTime() - 120000).toISOString();
 
-  const paidAt = new Date(
-    now.getTime() - 60000
-  ).toISOString();
+  const paidAt = new Date(now.getTime() - 60000).toISOString();
 
   const order = {
     _id: ORDER_ID,
@@ -84,14 +74,7 @@ function createOrder(status = "paid") {
 
   // Synthetic test data only
 
-  if (
-    [
-      "paid",
-      "packing",
-      "out_for_delivery",
-      "delivered",
-    ].includes(status)
-  ) {
+  if (["paid", "packing", "out_for_delivery", "delivered"].includes(status)) {
     order.paymentId = "mock_payment_001";
 
     order.paidAt = paidAt;
@@ -128,13 +111,12 @@ function updateStatus(order, status) {
 
 async function withBrowser(
   callback,
-  {
-    authenticated = true,
-    mobile = false,
-    status = "paid",
-  } = {}
+  { authenticated = true, mobile = false, status = "paid" } = {},
 ) {
   const browser = await chromium.launch({
+    ...(process.env.TEST_CHROMIUM_PATH
+      ? { executablePath: process.env.TEST_CHROMIUM_PATH }
+      : {}),
     headless: process.env.HEADED !== "1",
   });
 
@@ -191,22 +173,16 @@ async function withBrowser(
         return route.abort();
       }
 
-      const path = url.pathname.slice(
-        "/api/v1".length
-      );
+      const path = url.pathname.slice("/api/v1".length);
 
       const headers = {
-        "Access-Control-Allow-Origin":
-          CLIENT_URL.origin,
+        "Access-Control-Allow-Origin": CLIENT_URL.origin,
 
-        "Access-Control-Allow-Credentials":
-          "true",
+        "Access-Control-Allow-Credentials": "true",
 
-        "Access-Control-Allow-Headers":
-          "Content-Type, Authorization",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization",
 
-        "Access-Control-Allow-Methods":
-          "GET, POST, OPTIONS",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
 
         "Cache-Control": "no-store",
       };
@@ -258,10 +234,7 @@ async function withBrowser(
 
       if (path === "/auth/refresh") {
         if (!state.authenticated) {
-          return failure(
-            401,
-            "Session expired"
-          );
+          return failure(401, "Session expired");
         }
 
         return success({
@@ -285,15 +258,9 @@ async function withBrowser(
       // MOCK CUSTOMER ORDER LIST
       // ==================================
 
-      if (
-        path === "/orders" &&
-        method === "GET"
-      ) {
+      if (path === "/orders" && method === "GET") {
         if (!state.authenticated) {
-          return failure(
-            401,
-            "Unauthorized"
-          );
+          return failure(401, "Unauthorized");
         }
 
         return success([state.order]);
@@ -303,31 +270,19 @@ async function withBrowser(
       // MOCK SINGLE ORDER DETAILS
       // ==================================
 
-      if (
-        path.startsWith("/orders/") &&
-        method === "GET"
-      ) {
+      if (path.startsWith("/orders/") && method === "GET") {
         if (!state.authenticated) {
-          return failure(
-            401,
-            "Unauthorized"
-          );
+          return failure(401, "Unauthorized");
         }
 
         if (state.failDetails) {
-          return failure(
-            503,
-            "Unable to load order details"
-          );
+          return failure(503, "Unable to load order details");
         }
 
         const id = path.split("/")[2];
 
         if (id !== ORDER_ID) {
-          return failure(
-            404,
-            "Order not found"
-          );
+          return failure(404, "Order not found");
         }
 
         return success(state.order);
@@ -338,27 +293,18 @@ async function withBrowser(
       // ==================================
 
       if (path.startsWith("/orders")) {
-        return failure(
-          403,
-          "Checkout disabled during testing"
-        );
+        return failure(403, "Checkout disabled during testing");
       }
 
       // ==================================
       // MOCK PUBLIC DATA
       // ==================================
 
-      if (
-        method === "GET" &&
-        ["/categories", "/branches"].includes(path)
-      ) {
+      if (method === "GET" && ["/categories", "/branches"].includes(path)) {
         return success([]);
       }
 
-      return failure(
-        404,
-        "Mock endpoint unavailable"
-      );
+      return failure(404, "Mock endpoint unavailable");
     });
 
     // ====================================
@@ -380,14 +326,9 @@ async function withBrowser(
     // ====================================
 
     const goto = async (path) => {
-      const response = await page.goto(
-        new URL(path, CLIENT_URL).href
-      );
+      const response = await page.goto(new URL(path, CLIENT_URL).href);
 
-      assert.ok(
-        response?.ok(),
-        "Client development server unavailable"
-      );
+      assert.ok(response?.ok(), "Client development server unavailable");
     };
 
     // EXECUTE TEST
@@ -400,16 +341,9 @@ async function withBrowser(
 
     // CHECK BROWSER ERRORS
 
-    assert.deepEqual(
-      browserErrors,
-      [],
-      "Unexpected browser JavaScript errors"
-    );
-
+    assert.deepEqual(browserErrors, [], "Unexpected browser JavaScript errors");
   } finally {
-
     await browser.close();
-
   }
 }
 
@@ -434,7 +368,7 @@ async function openOrder(page, goto) {
     page.getByRole("heading", {
       name: "Order Details",
       exact: true,
-    })
+    }),
   );
 }
 
@@ -443,9 +377,7 @@ async function openOrder(page, goto) {
 // ========================================
 
 function statusBadge(page) {
-  return page.locator(
-    ".details-status-header .details-badge"
-  );
+  return page.locator(".details-status-header .details-badge");
 }
 
 // ========================================
@@ -456,13 +388,10 @@ async function expectStatus(page, label) {
   await visible(
     statusBadge(page).filter({
       hasText: label,
-    })
+    }),
   );
 
-  assert.equal(
-    (await statusBadge(page).innerText()).trim(),
-    label
-  );
+  assert.equal((await statusBadge(page).innerText()).trim(), label);
 }
 
 // ========================================
@@ -470,10 +399,12 @@ async function expectStatus(page, label) {
 // ========================================
 
 async function refresh(page) {
-  await page.getByRole("button", {
-    name: "Refresh",
-    exact: true,
-  }).click();
+  await page
+    .getByRole("button", {
+      name: "Refresh",
+      exact: true,
+    })
+    .click();
 }
 
 // ========================================
@@ -486,37 +417,31 @@ test(
   { timeout: 45000 },
 
   async () => {
-    await withBrowser(
-      async ({ page, goto }) => {
+    await withBrowser(async ({ page, goto }) => {
+      await goto("/orders");
 
-        await goto("/orders");
+      await visible(
+        page.getByRole("heading", {
+          name: "My Orders",
+        }),
+      );
 
-        await visible(
-          page.getByRole("heading", {
-            name: "My Orders",
-          })
-        );
-
-        await page.getByRole("link", {
+      await page
+        .getByRole("link", {
           name: /Track Order/i,
-        }).click();
+        })
+        .click();
 
-        await visible(
-          page.getByRole("heading", {
-            name: "Order Details",
-            exact: true,
-          })
-        );
+      await visible(
+        page.getByRole("heading", {
+          name: "Order Details",
+          exact: true,
+        }),
+      );
 
-        assert.ok(
-          page.url().endsWith(
-            `/orders/${ORDER_ID}`
-          )
-        );
-
-      }
-    );
-  }
+      assert.ok(page.url().endsWith(`/orders/${ORDER_ID}`));
+    });
+  },
 );
 
 // ========================================
@@ -529,39 +454,30 @@ test(
   { timeout: 45000 },
 
   async () => {
-    await withBrowser(
-      async ({ page, goto }) => {
+    await withBrowser(async ({ page, goto }) => {
+      await openOrder(page, goto);
 
-        await openOrder(page, goto);
+      await visible(
+        page.getByRole("heading", {
+          name: "Besan Laddu",
+        }),
+      );
 
-        await visible(
-          page.getByRole("heading", {
-            name: "Besan Laddu",
-          })
-        );
+      await visible(
+        page.getByText("Quantity: 2", {
+          exact: true,
+        }),
+      );
 
-        await visible(
-          page.getByText("Quantity: 2", {
-            exact: true,
-          })
-        );
+      await visible(
+        page.locator(".details-total").getByText("₹300.00", {
+          exact: true,
+        }),
+      );
 
-        await visible(
-          page
-            .locator(".details-total")
-            .getByText("₹300.00", {
-              exact: true,
-            })
-        );
-
-        await expectStatus(
-          page,
-          "Confirmed"
-        );
-
-      }
-    );
-  }
+      await expectStatus(page, "Confirmed");
+    });
+  },
 );
 
 // ========================================
@@ -574,41 +490,37 @@ test(
   { timeout: 45000 },
 
   async () => {
-    await withBrowser(
-      async ({ page, goto }) => {
+    await withBrowser(async ({ page, goto }) => {
+      await openOrder(page, goto);
 
-        await openOrder(page, goto);
+      await visible(
+        page
+          .getByText("Dehradun Branch", {
+            exact: true,
+          })
+          .first(),
+      );
 
-        await visible(
-          page
-            .getByText("Dehradun Branch", {
-              exact: true,
-            })
-            .first()
-        );
+      await visible(
+        page
+          .getByText("2.50 km", {
+            exact: true,
+          })
+          .first(),
+      );
 
-        await visible(
-          page
-            .getByText("2.50 km", {
-              exact: true,
-            })
-            .first()
-        );
-
-        await visible(
-          page
-            .locator(".details-info-row")
-            .filter({
-              hasText: "Original Delivery Estimate",
-            })
-            .getByText("30 minutes", {
-              exact: true,
-            })
-        );
-
-      }
-    );
-  }
+      await visible(
+        page
+          .locator(".details-info-row")
+          .filter({
+            hasText: "Original Delivery Estimate",
+          })
+          .getByText("30 minutes", {
+            exact: true,
+          }),
+      );
+    });
+  },
 );
 
 // ========================================
@@ -621,63 +533,38 @@ test(
   { timeout: 45000 },
 
   async () => {
-    await withBrowser(
-      async ({ page, state, goto }) => {
+    await withBrowser(async ({ page, state, goto }) => {
+      await openOrder(page, goto);
 
-        await openOrder(page, goto);
+      // CONFIRMED
 
-        // CONFIRMED
+      await expectStatus(page, "Confirmed");
 
-        await expectStatus(
-          page,
-          "Confirmed"
-        );
+      // PACKING
 
-        // PACKING
+      updateStatus(state.order, "packing");
 
-        updateStatus(
-          state.order,
-          "packing"
-        );
+      await refresh(page);
 
-        await refresh(page);
+      await expectStatus(page, "Packing");
 
-        await expectStatus(
-          page,
-          "Packing"
-        );
+      // OUT FOR DELIVERY
 
-        // OUT FOR DELIVERY
+      updateStatus(state.order, "out_for_delivery");
 
-        updateStatus(
-          state.order,
-          "out_for_delivery"
-        );
+      await refresh(page);
 
-        await refresh(page);
+      await expectStatus(page, "Out for Delivery");
 
-        await expectStatus(
-          page,
-          "Out for Delivery"
-        );
+      // DELIVERED
 
-        // DELIVERED
+      updateStatus(state.order, "delivered");
 
-        updateStatus(
-          state.order,
-          "delivered"
-        );
+      await refresh(page);
 
-        await refresh(page);
-
-        await expectStatus(
-          page,
-          "Delivered"
-        );
-
-      }
-    );
-  }
+      await expectStatus(page, "Delivered");
+    });
+  },
 );
 
 // ========================================
@@ -690,48 +577,33 @@ test(
   { timeout: 45000 },
 
   async () => {
-    await withBrowser(
-      async ({ page, state, goto }) => {
+    await withBrowser(async ({ page, state, goto }) => {
+      await openOrder(page, goto);
 
-        await openOrder(page, goto);
+      await expectStatus(page, "Confirmed");
 
-        await expectStatus(
-          page,
-          "Confirmed"
-        );
+      updateStatus(state.order, "packing");
 
-        updateStatus(
-          state.order,
-          "packing"
-        );
+      // Do not click Refresh.
+      // Wait for the 15-second polling interval.
 
-        // Do not click Refresh.
-        // Wait for the 15-second polling interval.
+      await statusBadge(page)
+        .filter({
+          hasText: "Packing",
+        })
+        .waitFor({
+          state: "visible",
+          timeout: 25000,
+        });
 
-        await statusBadge(page)
-          .filter({
-            hasText: "Packing",
-          })
-          .waitFor({
-            state: "visible",
-            timeout: 25000,
-          });
+      const requests = state.requests.filter(
+        (request) =>
+          request.method === "GET" && request.path === `/orders/${ORDER_ID}`,
+      );
 
-        const requests =
-          state.requests.filter(
-            (request) =>
-              request.method === "GET" &&
-              request.path ===
-                `/orders/${ORDER_ID}`
-          );
-
-        assert.ok(
-          requests.length >= 2
-        );
-
-      }
-    );
-  }
+      assert.ok(requests.length >= 2);
+    });
+  },
 );
 
 // ========================================
@@ -744,23 +616,17 @@ test(
   { timeout: 45000 },
 
   async () => {
-    await withBrowser(
-      async ({ page, goto }) => {
+    await withBrowser(async ({ page, goto }) => {
+      await openOrder(page, goto);
 
-        await openOrder(page, goto);
-
-        await visible(
-          page
-            .locator(".details-sidebar")
-            .getByText(
-              /order history|status history/i
-            )
-            .first()
-        );
-
-      }
-    );
-  }
+      await visible(
+        page
+          .locator(".details-sidebar")
+          .getByText(/order history|status history/i)
+          .first(),
+      );
+    });
+  },
 );
 
 // ========================================
@@ -775,32 +641,26 @@ test(
   async () => {
     await withBrowser(
       async ({ page, goto }) => {
-
         await openOrder(page, goto);
 
-        await expectStatus(
-          page,
-          "Awaiting Payment"
-        );
+        await expectStatus(page, "Awaiting Payment");
 
         assert.equal(
-          await page.getByText(
-            "Recorded Payment Date",
-            {
+          await page
+            .getByText("Recorded Payment Date", {
               exact: true,
-            }
-          ).count(),
+            })
+            .count(),
 
-          0
+          0,
         );
-
       },
 
       {
         status: "pending",
-      }
+      },
     );
-  }
+  },
 );
 
 // ========================================
@@ -813,32 +673,24 @@ test(
   { timeout: 45000 },
 
   async () => {
-    await withBrowser(
-      async ({ page, state, goto }) => {
+    await withBrowser(async ({ page, state, goto }) => {
+      delete state.order.deliveryEstimate;
 
-        delete state.order.deliveryEstimate;
+      await openOrder(page, goto);
 
-        await openOrder(page, goto);
+      await expectStatus(page, "Confirmed");
 
-        await expectStatus(
-          page,
-          "Confirmed"
-        );
+      assert.equal(
+        await page
+          .getByText("Original Delivery Estimate", {
+            exact: true,
+          })
+          .count(),
 
-        assert.equal(
-          await page.getByText(
-            "Original Delivery Estimate",
-            {
-              exact: true,
-            }
-          ).count(),
-
-          0
-        );
-
-      }
-    );
-  }
+        0,
+      );
+    });
+  },
 );
 
 // ========================================
@@ -851,20 +703,16 @@ test(
   { timeout: 45000 },
 
   async () => {
-    await withBrowser(
-      async ({ page, goto }) => {
+    await withBrowser(async ({ page, goto }) => {
+      await goto("/orders/invalid-id");
 
-        await goto("/orders/invalid-id");
-
-        await visible(
-          page.getByRole("heading", {
-            name: "Invalid Order ID",
-          })
-        );
-
-      }
-    );
-  }
+      await visible(
+        page.getByRole("heading", {
+          name: "Invalid Order ID",
+        }),
+      );
+    });
+  },
 );
 
 // ========================================
@@ -877,20 +725,16 @@ test(
   { timeout: 45000 },
 
   async () => {
-    await withBrowser(
-      async ({ page, goto }) => {
+    await withBrowser(async ({ page, goto }) => {
+      await goto(`/orders/${OTHER_ID}`);
 
-        await goto(`/orders/${OTHER_ID}`);
-
-        await visible(
-          page.getByRole("heading", {
-            name: "Order Unavailable",
-          })
-        );
-
-      }
-    );
-  }
+      await visible(
+        page.getByRole("heading", {
+          name: "Order Unavailable",
+        }),
+      );
+    });
+  },
 );
 
 // ========================================
@@ -905,31 +749,31 @@ test(
   async () => {
     await withBrowser(
       async ({ page, goto }) => {
-
         await goto(`/orders/${ORDER_ID}`);
 
         await visible(
           page.getByRole("heading", {
             name: "Please sign in",
-          })
+          }),
         );
 
         assert.equal(
-          await page.getByRole("heading", {
-            name: "Order Details",
-            exact: true,
-          }).count(),
+          await page
+            .getByRole("heading", {
+              name: "Order Details",
+              exact: true,
+            })
+            .count(),
 
-          0
+          0,
         );
-
       },
 
       {
         authenticated: false,
-      }
+      },
     );
-  }
+  },
 );
 
 // ========================================
@@ -942,37 +786,35 @@ test(
   { timeout: 45000 },
 
   async () => {
-    await withBrowser(
-      async ({ page, state, goto }) => {
+    await withBrowser(async ({ page, state, goto }) => {
+      state.failDetails = true;
 
-        state.failDetails = true;
+      await goto(`/orders/${ORDER_ID}`);
 
-        await goto(`/orders/${ORDER_ID}`);
+      await visible(
+        page.getByRole("heading", {
+          name: "Order Unavailable",
+        }),
+      );
 
-        await visible(
-          page.getByRole("heading", {
-            name: "Order Unavailable",
-          })
-        );
+      // RESTORE MOCK API
 
-        // RESTORE MOCK API
+      state.failDetails = false;
 
-        state.failDetails = false;
-
-        await page.getByRole("button", {
+      await page
+        .getByRole("button", {
           name: "Try Again",
-        }).click();
+        })
+        .click();
 
-        await visible(
-          page.getByRole("heading", {
-            name: "Order Details",
-            exact: true,
-          })
-        );
-
-      }
-    );
-  }
+      await visible(
+        page.getByRole("heading", {
+          name: "Order Details",
+          exact: true,
+        }),
+      );
+    });
+  },
 );
 
 // ========================================
@@ -987,21 +829,16 @@ test(
   async () => {
     await withBrowser(
       async ({ page, goto }) => {
-
         await openOrder(page, goto);
 
-        await expectStatus(
-          page,
-          "Cancelled"
-        );
-
+        await expectStatus(page, "Cancelled");
       },
 
       {
         status: "cancelled",
-      }
+      },
     );
-  }
+  },
 );
 
 // ========================================
@@ -1017,25 +854,15 @@ test(
   async () => {
     await withBrowser(
       async ({ page, goto }) => {
-
         await openOrder(page, goto);
 
         // CHECK HORIZONTAL OVERFLOW
 
-        const hasOverflow =
-          await page.evaluate(() => {
-            return (
-              document.documentElement
-                .scrollWidth >
-              window.innerWidth + 2
-            );
-          });
+        const hasOverflow = await page.evaluate(() => {
+          return document.documentElement.scrollWidth > window.innerWidth + 2;
+        });
 
-        assert.equal(
-          hasOverflow,
-          false,
-          "Horizontal mobile overflow detected"
-        );
+        assert.equal(hasOverflow, false, "Horizontal mobile overflow detected");
 
         // CHECK ORDER STATUS HEADING
         // exact: true prevents matching
@@ -1045,7 +872,7 @@ test(
           page.getByRole("heading", {
             name: "Order Status",
             exact: true,
-          })
+          }),
         );
 
         // CHECK ORDER STATUS HISTORY
@@ -1054,16 +881,15 @@ test(
           page.getByRole("heading", {
             name: "Order Status History",
             exact: true,
-          })
+          }),
         );
-
       },
 
       {
         mobile: true,
-      }
+      },
     );
-  }
+  },
 );
 
 // ========================================

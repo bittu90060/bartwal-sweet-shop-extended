@@ -28,8 +28,8 @@ function run(name, callback, options = {}) {
 
         callback,
 
-        options
-      )
+        options,
+      ),
   );
 }
 
@@ -48,7 +48,7 @@ run(
         name: "Our sweets",
 
         exact: true,
-      })
+      }),
     );
 
     await visible(
@@ -56,17 +56,15 @@ run(
         name: "Besan Laddu",
 
         exact: true,
-      })
+      }),
     );
 
     assert.equal(
-      await page.locator(
-        ".bws-product-card"
-      ).count(),
+      await page.locator(".bws-product-card").count(),
 
-      12
+      12,
     );
-  }
+  },
 );
 
 // ========================================
@@ -82,17 +80,17 @@ run(
     await visible(
       page.getByRole("heading", {
         name: "Besan Laddu",
-      })
+      }),
     );
 
-    await page.getByRole("searchbox", {
-      name: "Search sweets",
-    }).fill("Kaju Barfi");
+    await page
+      .getByRole("searchbox", {
+        name: "Search sweets",
+      })
+      .fill("Kaju Barfi");
 
     await page.waitForURL(
-      (url) =>
-        url.searchParams.get("search") ===
-          "Kaju Barfi"
+      (url) => url.searchParams.get("search") === "Kaju Barfi",
     );
 
     await visible(
@@ -100,7 +98,7 @@ run(
         name: "Kaju Barfi",
 
         exact: true,
-      })
+      }),
     );
 
     await hidden(
@@ -108,9 +106,9 @@ run(
         name: "Besan Laddu",
 
         exact: true,
-      })
+      }),
     );
-  }
+  },
 );
 
 // ========================================
@@ -123,16 +121,14 @@ run(
   async ({ page, goto }) => {
     await goto("/shop");
 
-    await page.getByLabel(
-      "Product category"
-    ).selectOption(IDS.barfi);
+    await page.getByLabel("Product category").selectOption(IDS.barfi);
 
     await visible(
       page.getByRole("heading", {
         name: "Kaju Barfi",
 
         exact: true,
-      })
+      }),
     );
 
     await hidden(
@@ -140,9 +136,9 @@ run(
         name: "Besan Laddu",
 
         exact: true,
-      })
+      }),
     );
-  }
+  },
 );
 
 // ========================================
@@ -155,25 +151,20 @@ run(
   async ({ page, goto }) => {
     await goto("/shop");
 
-    const price = page.getByLabel(
-      "Maximum product price"
-    );
+    const price = page.getByLabel("Maximum product price");
 
     await price.fill("150");
 
     await price.press("Tab");
 
-    await page.waitForURL(
-      (url) =>
-        url.searchParams.get("max") === "150"
-    );
+    await page.waitForURL((url) => url.searchParams.get("max") === "150");
 
     await visible(
       page.getByRole("heading", {
         name: "Besan Laddu",
 
         exact: true,
-      })
+      }),
     );
 
     await hidden(
@@ -181,9 +172,9 @@ run(
         name: "Kaju Barfi",
 
         exact: true,
-      })
+      }),
     );
-  }
+  },
 );
 
 // ========================================
@@ -201,23 +192,24 @@ run(
         name: "No sweets found",
 
         exact: true,
-      })
+      }),
     );
 
-    await page.locator(
-      ".bws-feedback-state"
-    ).getByRole("button", {
-      name: "Clear filters",
-    }).click();
+    await page
+      .locator(".bws-feedback-state")
+      .getByRole("button", {
+        name: "Clear filters",
+      })
+      .click();
 
     await visible(
       page.getByRole("heading", {
         name: "Besan Laddu",
 
         exact: true,
-      })
+      }),
     );
-  }
+  },
 );
 
 // ========================================
@@ -234,42 +226,44 @@ run(
       page.getByText(
         "Page 1 of 2",
 
-        { exact: true }
-      )
+        { exact: true },
+      ),
     );
 
-    await page.getByRole("button", {
-      name: "Next",
+    await page
+      .getByRole("button", {
+        name: "Next",
 
-      exact: true,
-    }).click();
+        exact: true,
+      })
+      .click();
 
     await visible(
       page.getByText(
         "Page 2 of 2",
 
-        { exact: true }
-      )
+        { exact: true },
+      ),
     );
 
     assert.equal(
-      await page.locator(
-        ".bws-product-card"
-      ).count(),
+      await page.locator(".bws-product-card").count(),
 
-      3
+      3,
     );
 
     assert.equal(
-      await page.getByRole("button", {
-        name: "Next",
+      await page
+        .getByRole("button", {
+          name: "Next",
 
-        exact: true,
-      }).isDisabled(),
+          exact: true,
+        })
+        .isDisabled(),
 
-      true
+      true,
     );
-  }
+  },
 );
 
 // ========================================
@@ -283,31 +277,23 @@ run(
     fake.delayNext(
       "/products",
 
-      2000
+      2000,
     );
 
     await goto("/shop");
 
-    await visible(
-      page.locator(
-        ".bws-product-skeleton-grid"
-      )
-    );
+    await visible(page.locator(".bws-product-skeleton-grid"));
 
     await visible(
       page.getByRole("heading", {
         name: "Besan Laddu",
 
         exact: true,
-      })
+      }),
     );
 
-    await hidden(
-      page.locator(
-        ".bws-product-skeleton-grid"
-      )
-    );
-  }
+    await hidden(page.locator(".bws-product-skeleton-grid"));
+  },
 );
 
 // ========================================
@@ -327,27 +313,27 @@ run(
         name: "Unable to load products",
 
         exact: true,
+      }),
+    );
+
+    await visible(page.locator(".bws-toast-error"));
+
+    await page
+      .getByRole("button", {
+        name: "Try Again",
+
+        exact: true,
       })
-    );
-
-    await visible(
-      page.locator(".bws-toast-error")
-    );
-
-    await page.getByRole("button", {
-      name: "Try Again",
-
-      exact: true,
-    }).click();
+      .click();
 
     await visible(
       page.getByRole("heading", {
         name: "Besan Laddu",
 
         exact: true,
-      })
+      }),
     );
-  }
+  },
 );
 
 // ========================================
@@ -365,39 +351,27 @@ run(
         name: "Besan Laddu",
 
         exact: true,
-      })
+      }),
     );
 
     // VERIFY INGREDIENTS
 
-    await visible(
-      page.getByText(
-        /Ingredients:.*Besan/
-      )
-    );
+    await visible(page.getByText(/Ingredients:.*Besan/));
 
     // VERIFY ALLERGENS
 
-    await visible(
-      page.getByText(
-        /Allergens:.*Milk/
-      )
-    );
+    await visible(page.getByText(/Allergens:.*Milk/));
 
     // SELECT 500G PRODUCT VARIANT
 
-    const variant = page.getByLabel(
-      "Select package size"
-    );
+    const variant = page.getByLabel("Select package size");
 
-    await variant.selectOption(
-      "besan-500"
-    );
+    await variant.selectOption("besan-500");
 
     assert.equal(
       await variant.inputValue(),
 
-      "besan-500"
+      "besan-500",
     );
 
     // VERIFY SELECTED PRICE
@@ -406,9 +380,9 @@ run(
     await visible(
       page.getByRole("heading", {
         name: /^₹\s*300(?:\.00)?$/,
-      })
+      }),
     );
-  }
+  },
 );
 // ========================================
 // TEST 10 — IMAGE FALLBACK
@@ -424,10 +398,10 @@ run(
       page.getByText(
         "Image unavailable",
 
-        { exact: true }
-      )
+        { exact: true },
+      ),
     );
-  }
+  },
 );
 
 // ========================================
@@ -440,50 +414,38 @@ run(
   async ({ page, goto }) => {
     await goto("/product/besan-laddu");
 
-    await page.getByLabel(
-      "Select package size"
-    ).selectOption("besan-500");
+    await page.getByLabel("Select package size").selectOption("besan-500");
 
-    await page.getByRole("button", {
-      name: "Add to cart",
+    await page
+      .getByRole("button", {
+        name: "Add to cart",
 
-      exact: true,
-    }).click();
+        exact: true,
+      })
+      .click();
 
     await visible(
-      page.locator(
-        ".bws-toast-success"
-      ).getByText(
-        "Product added to cart successfully."
-      )
+      page
+        .locator(".bws-toast-success")
+        .getByText("Product added to cart successfully."),
     );
 
     await page.waitForFunction(() => {
-      const cart = JSON.parse(
-        localStorage.getItem("cart") ||
-        "[]"
-      );
+      const cart = JSON.parse(localStorage.getItem("cart") || "[]");
 
-      return cart.some(
-        (item) =>
-          item.sku === "besan-500" &&
-          item.qty === 1
-      );
+      return cart.some((item) => item.sku === "besan-500" && item.qty === 1);
     });
 
-    const cart = await page.evaluate(
-      () =>
-        JSON.parse(
-          localStorage.getItem("cart")
-        )
+    const cart = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem("cart")),
     );
 
     assert.equal(
       cart[0].sku,
 
-      "besan-500"
+      "besan-500",
     );
-  }
+  },
 );
 
 // ========================================
@@ -507,44 +469,41 @@ run(
 
               qty: 20,
             },
-          ])
+          ]),
         );
       },
 
       {
         product: IDS.product,
-      }
+      },
     );
 
     await goto("/product/besan-laddu");
 
-    await page.getByRole("button", {
-      name: "Add to cart",
+    await page
+      .getByRole("button", {
+        name: "Add to cart",
 
-      exact: true,
-    }).click();
+        exact: true,
+      })
+      .click();
 
     await visible(
-      page.locator(
-        ".bws-toast-warning"
-      ).getByText(
-        "Maximum quantity of 20 reached."
-      )
+      page
+        .locator(".bws-toast-warning")
+        .getByText("Maximum quantity of 20 reached."),
     );
 
-    const cart = await page.evaluate(
-      () =>
-        JSON.parse(
-          localStorage.getItem("cart")
-        )
+    const cart = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem("cart")),
     );
 
     assert.equal(
       cart[0].qty,
 
-      20
+      20,
     );
-  }
+  },
 );
 
 // ========================================
@@ -557,17 +516,16 @@ run(
   async ({ page, goto }) => {
     await goto("/product/besan-laddu");
 
-    await page.getByRole("button", {
-      name: "Add to cart",
+    await page
+      .getByRole("button", {
+        name: "Add to cart",
 
-      exact: true,
-    }).click();
+        exact: true,
+      })
+      .click();
 
     await page.waitForFunction(() => {
-      const items = JSON.parse(
-        localStorage.getItem("cart") ||
-        "[]"
-      );
+      const items = JSON.parse(localStorage.getItem("cart") || "[]");
 
       return items.length === 1;
     });
@@ -577,30 +535,29 @@ run(
     await visible(
       page.getByRole("heading", {
         name: "Shopping Cart",
-      })
+      }),
     );
 
     await page.reload();
 
     await visible(
-      page.getByText(
-        "besan-250",
+      page
+        .getByText(
+          "besan-250",
 
-        { exact: false }
-      ).first()
+          { exact: false },
+        )
+        .first(),
     );
 
-    const cart = await page.evaluate(
-      () =>
-        JSON.parse(
-          localStorage.getItem("cart")
-        )
+    const cart = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem("cart")),
     );
 
     assert.equal(cart.length, 1);
 
     assert.equal(cart[0].qty, 1);
-  }
+  },
 );
 
 // ========================================
@@ -615,7 +572,6 @@ run(
   "Mobile shop, product and cart fit the viewport",
 
   async ({ page, goto }) => {
-
     // ====================================
     // MOBILE SHOP PAGE
     // ====================================
@@ -627,10 +583,18 @@ run(
         name: "Besan Laddu",
 
         exact: true,
-      })
+      }),
     );
 
     await noOverflow(page);
+    const slideWidth = await page
+      .locator(".bws-carousel-slide")
+      .first()
+      .evaluate((el) => el.getBoundingClientRect().width);
+    assert.ok(
+      slideWidth >= 200,
+      "Mobile carousel cards must have readable width",
+    );
 
     // ====================================
     // MOBILE PRODUCT DETAILS
@@ -643,7 +607,7 @@ run(
         name: "Besan Laddu",
 
         exact: true,
-      })
+      }),
     );
 
     await noOverflow(page);
@@ -652,26 +616,20 @@ run(
     // ADD PRODUCT TO CART
     // ====================================
 
-    await page.getByRole("button", {
-      name: "Add to cart",
+    await page
+      .getByRole("button", {
+        name: "Add to cart",
 
-      exact: true,
-    }).click();
+        exact: true,
+      })
+      .click();
 
     // WAIT UNTIL CART DATA IS SAVED
 
     await page.waitForFunction(() => {
-      const cart = JSON.parse(
-        localStorage.getItem("cart") ||
-        "[]"
-      );
+      const cart = JSON.parse(localStorage.getItem("cart") || "[]");
 
-      return cart.some(
-        (item) =>
-          item.sku === "besan-250" &&
-
-          item.qty === 1
-      );
+      return cart.some((item) => item.sku === "besan-250" && item.qty === 1);
     });
 
     // ====================================
@@ -685,15 +643,17 @@ run(
         name: "Shopping Cart",
 
         exact: true,
-      })
+      }),
     );
 
     await visible(
-      page.getByText(
-        "besan-250",
+      page
+        .getByText(
+          "besan-250",
 
-        { exact: false }
-      ).first()
+          { exact: false },
+        )
+        .first(),
     );
 
     await noOverflow(page);
@@ -702,14 +662,12 @@ run(
     // VERIFY MOBILE VIEWPORT
     // ====================================
 
-    const width = await page.evaluate(
-      () => window.innerWidth
-    );
+    const width = await page.evaluate(() => window.innerWidth);
 
     assert.equal(
       width,
 
-      390
+      390,
     );
   },
 
@@ -719,5 +677,34 @@ run(
 
       height: 844,
     },
-  }
+  },
+);
+// Design revision: keyboard and arrow movement without duplicating inventory.
+run(
+  "Shop carousel advances and keeps all current-page cards",
+  async ({ page, goto }) => {
+    await goto("/shop");
+    await visible(
+      page.getByRole("heading", { name: "Besan Laddu", exact: true }),
+    );
+    const carousel = page.getByRole("region", { name: "Shop sweets carousel" });
+    const track = carousel.locator(".bws-carousel-track");
+    const next = carousel.getByRole("button", { name: "Next sweets" });
+    const previous = carousel.getByRole("button", { name: "Previous sweets" });
+    assert.equal(await previous.isDisabled(), true);
+    await next.click();
+    await page.waitForFunction(
+      () => document.querySelector(".bws-carousel-track").scrollLeft > 10,
+    );
+    await previous.click();
+    await page.waitForFunction(
+      () => document.querySelector(".bws-carousel-track").scrollLeft < 3,
+    );
+    await track.focus();
+    await page.keyboard.press("ArrowRight");
+    await page.waitForFunction(
+      () => document.querySelector(".bws-carousel-track").scrollLeft > 10,
+    );
+    assert.equal(await track.locator(".bws-product-card").count(), 12);
+  },
 );

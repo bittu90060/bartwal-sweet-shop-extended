@@ -24,6 +24,9 @@ import {
   LogOut,
   MapPin,
   ChevronRight,
+  Grid2X2,
+  BookOpen,
+  MessageCircle,
 } from "lucide-react";
 
 import {
@@ -152,6 +155,7 @@ export default function Navbar({
   }, [
     location.pathname,
     location.search,
+    location.hash,
   ]);
 
   // ======================================
@@ -161,7 +165,7 @@ export default function Navbar({
   useEffect(() => {
 
     const desktop = window.matchMedia(
-      "(min-width: 901px)"
+      "(min-width: 1081px)"
     );
 
     function handleResize(event) {
@@ -257,9 +261,24 @@ export default function Navbar({
     },
 
     {
+      label: "Categories",
+      to: "/#home-categories",
+      icon: Grid2X2,
+    },
+    {
+      label: "Our Story",
+      to: "/#home-story",
+      icon: BookOpen,
+    },
+    {
       label: "My Orders",
       to: "/orders",
       icon: Package,
+    },
+    {
+      label: "Contact",
+      to: "/#contact",
+      icon: MessageCircle,
     },
 
     ...(user
@@ -338,16 +357,17 @@ export default function Navbar({
         {/* LOCATION TOP BAR */}
 
         <div className="bws-navbar-topbar">
-
-          <MapPin
-            size={13}
-            aria-hidden="true"
-          />
-
-          <span>
-            DEHRADUN • HARIDWAR
-          </span>
-
+          <div className="bws-topbar-inner">
+            <div className="bws-topbar-links">
+              <Link to="/#contact"><MessageCircle size={14} aria-hidden="true" /> Contact</Link>
+              <span className="bws-topbar-divider" aria-hidden="true" />
+              <Link to="/orders"><Package size={14} aria-hidden="true" /> Order status</Link>
+            </div>
+            <div className="bws-topbar-location">
+              <MapPin size={14} aria-hidden="true" />
+              <span>Dehradun <span aria-hidden="true">·</span> Haridwar</span>
+            </div>
+          </div>
         </div>
 
         {/* MAIN NAVIGATION */}
@@ -399,52 +419,14 @@ export default function Navbar({
               DESKTOP NAVIGATION
           ================================ */}
 
-          <nav
-            className="bws-desktop-nav"
-            aria-label="Main navigation"
-          >
-
-            <NavLink
-              to="/"
-              end
-              className={navClass}
-            >
-
-              Home
-
-            </NavLink>
-
-            <NavLink
-              to="/shop"
-              className={navClass}
-            >
-
-              Shop
-
-            </NavLink>
-
-            <NavLink
-              to="/orders"
-              className={navClass}
-            >
-
-              Orders
-
-            </NavLink>
-
-            {user && (
-
-              <NavLink
-                to="/profile"
-                className={navClass}
-              >
-
-                My Profile
-
-              </NavLink>
-
-            )}
-
+          <nav className="bws-desktop-nav" aria-label="Main navigation">
+            <NavLink to="/" end className={({ isActive }) => navClass({ isActive: isActive && !location.hash })}>Home</NavLink>
+            <NavLink to="/shop" className={navClass}>Shop</NavLink>
+            <Link to="/#home-categories" className={`bws-nav-link ${location.hash === "#home-categories" ? "bws-nav-active" : ""}`}>Categories</Link>
+            <Link to="/#home-story" className={`bws-nav-link ${location.hash === "#home-story" ? "bws-nav-active" : ""}`}>Our Story</Link>
+            <NavLink to="/orders" className={navClass}>Orders</NavLink>
+            <Link to="/#contact" className={`bws-nav-link ${location.hash === "#contact" ? "bws-nav-active" : ""}`}>Contact</Link>
+            {user && <NavLink to="/profile" className={navClass}>Profile</NavLink>}
           </nav>
 
           {/* ================================
@@ -680,7 +662,9 @@ export default function Navbar({
                   onClick={closeMenu}
                   className={({ isActive }) =>
                     `bws-drawer-link ${
-                      isActive
+                      (item.to.includes("#")
+                        ? location.pathname === "/" && location.hash === item.to.slice(1)
+                        : isActive && (item.to !== "/" || !location.hash))
                         ? "bws-drawer-active"
                         : ""
                     }`

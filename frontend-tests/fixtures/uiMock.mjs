@@ -776,6 +776,7 @@ export async function withUI(
   );
 
   const browser = await chromium.launch({
+    ...(process.env.TEST_CHROMIUM_PATH ? { executablePath: process.env.TEST_CHROMIUM_PATH } : {}),
     headless: true,
   });
 
@@ -978,4 +979,4 @@ export async function noOverflow(page) {
 
     `Horizontal overflow: ${JSON.stringify(dimensions)}`
   );
-}   
+}

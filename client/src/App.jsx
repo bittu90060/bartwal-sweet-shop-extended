@@ -1,13 +1,6 @@
-import React, {
-  useEffect,
-  lazy,
-  Suspense,
-} from "react";
+import React, { useEffect, lazy, Suspense } from "react";
 
-import {
-  Routes,
-  Route,
-} from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 
 import { useSelector } from "react-redux";
 
@@ -38,15 +31,11 @@ const Cart = lazy(() => import("./pages/Cart"));
 
 const Orders = lazy(() => import("./pages/Orders"));
 
-const OrderDetails = lazy(
-  () => import("./pages/OrderDetails")
-);
+const OrderDetails = lazy(() => import("./pages/OrderDetails"));
 
 const Policy = lazy(() => import("./pages/Policy"));
 
-const NotFound = lazy(
-  () => import("./pages/NotFound")
-);
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const Profile = lazy(() => import("./pages/Profile"));
 
@@ -63,15 +52,8 @@ import "./pages/OrderTracking.css";
 
 function PageLoader() {
   return (
-    <section
-      className="app-page-loader"
-      role="status"
-      aria-live="polite"
-    >
-      <div
-        className="app-loading-spinner"
-        aria-hidden="true"
-      />
+    <section className="app-page-loader" role="status" aria-live="polite">
+      <div className="app-loading-spinner" aria-hidden="true" />
 
       <h2>Loading...</h2>
 
@@ -85,9 +67,12 @@ function PageLoader() {
 // ========================================
 
 export default function App() {
-  const user = useSelector(
-    (s) => s.auth.user
-  );
+  const location = useLocation();
+  useEffect(() => {
+    if (!location.hash) window.scrollTo(0, 0);
+  }, [location.pathname, location.hash]);
+
+  const user = useSelector((s) => s.auth.user);
 
   // ========================================
   // CART MANAGEMENT
@@ -111,100 +96,55 @@ export default function App() {
     <>
       {/* GLOBAL NAVBAR */}
 
-      <Navbar
-        user={user}
-        cart={cart}
-      />
+      <Navbar user={user} cart={cart} />
 
       {/* MAIN PAGE CONTENT */}
 
       <main>
         <Suspense fallback={<PageLoader />}>
           <Routes>
-
             {/* HOMEPAGE */}
 
-            <Route
-              path="/"
-              element={<Home />}
-            />
+            <Route path="/" element={<Home />} />
 
             {/* SHOP */}
 
-            <Route
-              path="/shop"
-              element={<Shop />}
-            />
+            <Route path="/shop" element={<Shop />} />
 
             {/* PRODUCT DETAILS */}
 
-            <Route
-              path="/product/:slug"
-              element={<Product add={add} />}
-            />
+            <Route path="/product/:slug" element={<Product add={add} />} />
 
             {/* SHOPPING CART */}
 
-            <Route
-              path="/cart"
-              element={
-                <Cart
-                  cart={cart}
-                  C={C}
-                />
-              }
-            />
+            <Route path="/cart" element={<Cart cart={cart} C={C} />} />
 
             {/* CUSTOMER PROFILE */}
 
-            <Route
-              path="/profile"
-              element={<Profile />}
-            />
+            <Route path="/profile" element={<Profile />} />
 
             {/* CUSTOMER ORDERS */}
 
-            <Route
-              path="/orders"
-              element={<Orders />}
-            />
+            <Route path="/orders" element={<Orders />} />
 
             {/* ADVANCED ORDER TRACKING */}
 
-            <Route
-              path="/orders/:id"
-              element={<OrderDetails />}
-            />
+            <Route path="/orders/:id" element={<OrderDetails />} />
 
             {/* AUTHENTICATION */}
 
             <Route
               path="/auth"
-              element={
-                user ? (
-                  <p>
-                    Signed in as {user.name}
-                  </p>
-                ) : (
-                  <Auth />
-                )
-              }
+              element={user ? <p>Signed in as {user.name}</p> : <Auth />}
             />
 
             {/* POLICY PAGES */}
 
-            <Route
-              path="/policy/:slug"
-              element={<Policy />}
-            />
+            <Route path="/policy/:slug" element={<Policy />} />
 
             {/* PAGE NOT FOUND */}
 
-            <Route
-              path="*"
-              element={<NotFound />}
-            />
-
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>

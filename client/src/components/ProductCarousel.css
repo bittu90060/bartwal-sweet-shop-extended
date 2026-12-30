@@ -1,0 +1,101 @@
+.bws-carousel {
+  min-width: 0;
+  width: 100%;
+}
+.bws-carousel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 10px;
+}
+.bws-carousel-progress {
+  font-size: 12px;
+  color: #786860;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+.bws-carousel-index {
+  color: #681e2b;
+  font-weight: 800;
+}
+.bws-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.bws-carousel-controls button {
+  display: grid;
+  place-items: center;
+  border: 1px solid #d6c4ad;
+  background: #fffdf8;
+  color: #681e2b;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.bws-carousel-controls button:not(:disabled):hover {
+  color: #fff;
+  background: #681e2b;
+  border-color: #681e2b;
+}
+.bws-carousel-controls button:disabled {
+  opacity: 0.38;
+}
+.bws-carousel-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 60px) / 4);
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  padding: 7px 0 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #c9a875 #f4e9d9;
+}
+.bws-carousel-track:focus-visible,
+.bws-carousel-controls button:focus-visible {
+  outline: 3px solid #b68132;
+  outline-offset: 3px;
+}
+.bws-carousel-slide {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+.bws-carousel-slide .bws-product-card {
+  box-shadow: none;
+}
+.bws-carousel-slide .bws-product-card:hover {
+  transform: translateY(-3px);
+}
+@media (max-width: 1100px) {
+  .bws-carousel-track {
+    grid-auto-columns: calc((100% - 36px) / 3);
+    gap: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .bws-carousel-track {
+    grid-auto-columns: calc((100% - 14px) / 2);
+    gap: 14px;
+  }
+}
+@media (max-width: 480px) {
+  .bws-carousel-track {
+    grid-auto-columns: 76%;
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bws-carousel-track {
+    scroll-behavior: auto;
+  }
+  .bws-carousel-controls button {
+    transition: none;
+  }
+}

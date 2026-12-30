@@ -1,4 +1,3 @@
-
 /* ========================================
    PREMIUM PRODUCT CARDS
    BARTWAL SWEET SHOP
@@ -22,8 +21,7 @@
   border: 1px solid var(--product-border);
   border-radius: 18px;
 
-  box-shadow:
-    0 5px 20px rgba(72, 35, 24, 0.035);
+  box-shadow: 0 5px 20px rgba(72, 35, 24, 0.035);
 
   transition:
     transform 0.3s ease,
@@ -36,8 +34,7 @@
 
   border-color: #d2ad86;
 
-  box-shadow:
-    0 16px 34px rgba(104, 30, 43, 0.13);
+  box-shadow: 0 16px 34px rgba(104, 30, 43, 0.13);
 }
 
 /* ========================================
@@ -80,12 +77,10 @@
   object-fit: cover;
   object-position: center;
 
-  transition:
-    transform 0.6s ease;
+  transition: transform 0.6s ease;
 }
 
-.bws-product-card:hover
-.bws-product-image img {
+.bws-product-card:hover .bws-product-image img {
   transform: scale(1.07);
 }
 
@@ -106,12 +101,7 @@
 
   color: #a48d80;
 
-  background:
-    linear-gradient(
-      135deg,
-      #fff8eb,
-      #eee1d3
-    );
+  background: linear-gradient(135deg, #fff8eb, #eee1d3);
 }
 
 .bws-product-image-placeholder span {
@@ -134,8 +124,7 @@
 
   background: #ffffff;
 
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .bws-food-mark {
@@ -169,8 +158,7 @@
 
 .bws-nonveg-mark::after {
   border-radius: 0;
-  clip-path:
-    polygon(50% 0, 100% 100%, 0 100%);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 /* ========================================
@@ -295,25 +283,20 @@
   font-weight: 700;
   text-align: center;
 
-  transition:
-    background 0.25s ease;
+  transition: background 0.25s ease;
 }
 
 .bws-product-action svg {
   flex-shrink: 0;
 
-  transition:
-    transform 0.25s ease;
+  transition: transform 0.25s ease;
 }
 
-.bws-product-card:hover
-.bws-product-action {
-  background:
-    var(--product-maroon-dark);
+.bws-product-card:hover .bws-product-action {
+  background: var(--product-maroon-dark);
 }
 
-.bws-product-card:hover
-.bws-product-action svg {
+.bws-product-card:hover .bws-product-action svg {
   transform: translateX(3px);
 }
 
@@ -339,7 +322,6 @@
 ======================================== */
 
 @media (max-width: 600px) {
-
   .bws-product-card {
     border-radius: 12px;
   }
@@ -399,7 +381,6 @@
     width: 8px;
     height: 8px;
   }
-
 }
 
 /* ========================================
@@ -407,7 +388,6 @@
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
   .bws-product-card,
   .bws-product-image img,
   .bws-product-action,
@@ -416,11 +396,33 @@
   }
 
   .bws-product-card:hover,
-  .bws-product-card:hover
-  .bws-product-image img,
-  .bws-product-card:hover
-  .bws-product-action svg {
+  .bws-product-card:hover .bws-product-image img,
+  .bws-product-card:hover .bws-product-action svg {
     transform: none;
   }
+}
 
+.bws-product-card {
+  border-radius: 13px;
+  border-color: #e5d7c5;
+  background: #fffdfa;
+}
+.bws-product-image {
+  aspect-ratio: 1 / 1;
+}
+.bws-product-name {
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 1.6vw, 23px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.bws-product-content {
+  padding: clamp(13px, 1.6vw, 20px);
+}
+.bws-product-action {
+  border-radius: 5px;
+}
+.bws-product-card-link:focus-visible {
+  outline: 3px solid #b68132;
+  outline-offset: -3px;
 }

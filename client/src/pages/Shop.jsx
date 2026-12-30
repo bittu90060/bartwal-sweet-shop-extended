@@ -16,7 +16,7 @@ import {
 
 import useData from "../hooks/useData";
 
-import ProductCard from "../components/ProductCard";
+import ProductCarousel from "../components/ProductCarousel";
 
 import {
   ProductSkeleton,
@@ -569,18 +569,7 @@ export default function Shop() {
         !productError &&
         products.length > 0 && (
 
-          <div className="bws-shop-grid">
-
-            {products.map((product) => (
-
-              <ProductCard
-                key={product._id}
-                p={product}
-              />
-
-            ))}
-
-          </div>
+          <ProductCarousel products={products} label="Shop sweets carousel" />
 
         )}
 
